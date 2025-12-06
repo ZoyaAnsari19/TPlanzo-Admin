@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPlanzo Dashboard Header</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            position: relative;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .banner-image {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(120deg, #1e3a8a, #3b82f6, #60a5fa);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 400px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .status-badge {
+            background: linear-gradient(to right, #facc15, #fbbf24);
+            color: #713f12;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(250, 204, 21, 0.2);
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .project-id {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .info-block {
+            background: rgba(241, 245, 249, 0.7);
+            border-radius: 12px;
+            padding: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .info-block:hover {
+            transform: translateY(-3px);
+            background: rgba(241, 245, 249, 1);
+        }
+
+        .info-label-small {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .location-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* KPI Cards Section */
+        .kpi-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-title {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .kpi-change {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .positive {
+            color: #10b981;
+        }
+
+        .negative {
+            color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .glass-card {
+                width: calc(100% - 40px);
+                left: 20px;
+                top: 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-header">
+        <!-- Replace this div with your actual banner.png -->
+        <div class="banner-image">
+            <span>[YOUR BANNER.PNG IMAGE GOES HERE]</span>
+        </div>
+        
+        <!-- Glass Card Overlay -->
+        <div class="glass-card">
+            <div class="card-header">
+                <h1 class="project-title">TPlanzo Hotel Management System</h1>
+                <span class="status-badge">Active</span>
+            </div>
+            
+            <div class="info-label">Dashboard Overview</div>
+            <div class="project-id">ID: 239401</div>
+            
+            <div class="info-grid">
+                <div class="info-block">
+                    <div class="info-label-small">Total Rooms</div>
+                    <div class="info-value">120</div>
+                </div>
+                
+                <div class="info-block">
+                    <div class="info-label-small">Currently Booked</div>
+                    <div class="info-value">87</div>
+                </div>
+                
+                <div class="info-block">
+                    <div class="info-label-small">Location</div>
+                    <div class="location-value">Dubai, UAE</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- KPI Cards Section (as reference) -->
+    <div class="kpi-section">
+        <div class="kpi-card">
+            <div class="kpi-title">Total Revenue</div>
+            <div class="kpi-value">$24,569</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>12.5% from last month</span>
+            </div>
+        </div>
+        
+        <div class="kpi-card">
+            <div class="kpi-title">Bookings</div>
+            <div class="kpi-value">1,248</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>8.3% from last month</span>
+            </div>
+        </div>
+        
+        <div class="kpi-card">
+            <div class="kpi-title">Occupancy Rate</div>
+            <div class="kpi-value">78%</div>
+            <div class="kpi-change negative">
+                <i class="fas fa-arrow-down"></i>
+                <span>2.1% from last month</span>
+            </div>
+        </div>
+        
+        <div class="kpi-card">
+            <div class="kpi-title">Customer Satisfaction</div>
+            <div class="kpi-value">4.8/5</div>
+            <div class="kpi-change positive">
+                <i class="fas fa-arrow-up"></i>
+                <span>0.3 from last month</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

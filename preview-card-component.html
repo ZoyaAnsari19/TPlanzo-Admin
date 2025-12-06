@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Preview Card Component</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-white: #ffffff;
+            --light-blue: #f0f9ff;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --border-radius: 20px;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Preview Card */
+        .preview-card {
+            width: 100%;
+            max-width: 900px;
+            background: var(--primary-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        /* Preview Header */
+        .preview-header {
+            display: flex;
+            padding: 24px;
+            position: relative;
+        }
+
+        .thumbnail {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            flex: 1;
+            padding-left: 20px;
+        }
+
+        .preview-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .preview-description {
+            font-size: 16px;
+            color: #374151;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .view-button {
+            background: linear-gradient(to right, #2563eb, #3b82f6);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+        }
+
+        .view-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .three-dot-menu {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background var(--transition-speed);
+        }
+
+        .three-dot-menu:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--primary-white);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 150px;
+            z-index: 100;
+            display: none;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .three-dot-menu.active .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Detail Cards Container */
+        .detail-cards-container {
+            position: relative;
+            padding: 0 24px 24px;
+        }
+
+        .detail-cards-wrapper {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 10px 0 20px;
+            scrollbar-width: none;
+        }
+
+        .detail-cards-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Detail Card */
+        .detail-card {
+            scroll-snap-align: start;
+            min-width: 85%;
+            background: var(--light-blue);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            flex-shrink: 0;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .detail-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .detail-text {
+            font-size: 16px;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        .detail-highlight {
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        /* Pagination Dots */
+        .pagination-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d1d5db;
+            cursor: pointer;
+            transition: background var(--transition-speed);
+        }
+
+        .dot.active {
+            background: #3b82f6;
+            transform: scale(1.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .preview-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .thumbnail {
+                width: 100%;
+                height: 180px;
+            }
+
+            .header-content {
+                padding-left: 0;
+            }
+
+            .view-button {
+                width: 100%;
+            }
+
+            .three-dot-menu {
+                top: 24px;
+                right: 24px;
+            }
+
+            .detail-card {
+                min-width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .preview-card {
+                border-radius: 16px;
+            }
+
+            .preview-header {
+                padding: 20px;
+            }
+
+            .thumbnail {
+                height: 150px;
+            }
+
+            .preview-title {
+                font-size: 22px;
+            }
+
+            .detail-card {
+                min-width: 90%;
+                padding: 20px;
+            }
+
+            .three-dot-menu {
+                padding: 6px;
+            }
+
+            .three-dot-menu i {
+                font-size: 18px;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--primary-white);
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #111827;
+        }
+
+        .modal-detail {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-text {
+            font-size: 16px;
+            color: #374151;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preview Card Component -->
+    <div class="preview-card">
+        <!-- Preview Header -->
+        <div class="preview-header">
+            <div class="thumbnail">TP</div>
+            
+            <div class="header-content">
+                <h2 class="preview-title">Amazing Trip to Bali</h2>
+                <p class="preview-description">Island Adventure Experience with Beautiful scenic views and cultural highlights.</p>
+                <button class="view-button" id="viewButton">VIEW DETAILS</button>
+            </div>
+            
+            <!-- Three Dot Menu -->
+            <div class="three-dot-menu" id="threeDotMenu">
+                <i class="fas fa-ellipsis-v"></i>
+                <div class="dropdown-menu">
+                    <div class="dropdown-item" id="editItem">Edit</div>
+                    <div class="dropdown-item" id="deleteItem">Delete</div>
+                    <div class="dropdown-item" id="shareItem">Share</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detail Cards Container -->
+        <div class="detail-cards-container">
+            <div class="detail-cards-wrapper" id="detailCardsWrapper">
+                <!-- Detail Card 1 -->
+                <div class="detail-card">
+                    <div class="detail-content">
+                        <p class="detail-text"><span class="detail-highlight">5-Day Journey</span> through the most beautiful landscapes of Bali.</p>
+                        <p class="detail-text">Experience the <span class="detail-highlight">magical sunsets</span> at Uluwatu Temple.</p>
+                        <p class="detail-text">Includes <span class="detail-highlight">luxury accommodation</span> with private pool access.</p>
+                        <p class="detail-text">Guided <span class="detail-highlight">temple tours</span> and traditional dance performances.</p>
+                    </div>
+                </div>
+                
+                <!-- Detail Card 2 -->
+                <div class="detail-card">
+                    <div class="detail-content">
+                        <p class="detail-text"><span class="detail-highlight">Starts at ₹45,000</span> for a premium island experience.</p>
+                        <p class="detail-text"><span class="detail-highlight">Limited spots left</span> for this exclusive journey.</p>
+                        <p class="detail-text">All meals included with <span class="detail-highlight">local delicacies</span>.</p>
+                        <p class="detail-text">Complimentary <span class="detail-highlight">spa treatment</span> during your stay.</p>
+                    </div>
+                </div>
+                
+                <!-- Detail Card 3 -->
+                <div class="detail-card">
+                    <div class="detail-content">
+                        <p class="detail-text"><span class="detail-highlight">Top-rated destination</span> by travel experts worldwide.</p>
+                        <p class="detail-text">Visit the <span class="detail-highlight">Sacred Monkey Forest</span> in Ubud.</p>
+                        <p class="detail-text">Enjoy <span class="detail-highlight">private beach access</span> at Seminyak.</p>
+                        <p class="detail-text">24/7 <span class="detail-highlight">personal concierge</span> service included.</p>
+                    </div>
+                </div>
+                
+                <!-- Detail Card 4 -->
+                <div class="detail-card">
+                    <div class="detail-content">
+                        <p class="detail-text"><span class="detail-highlight">Cultural immersion</span> with local artisans and craftsmen.</p>
+                        <p class="detail-text">Scuba diving at <span class="detail-highlight">Nusa Penida</span> with marine life.</p>
+                        <p class="detail-text">Yoga sessions at <span class="detail-highlight">mountaintop retreats</span>.</p>
+                        <p class="detail-text">Airport transfers in <span class="detail-highlight">luxury SUV</span> included.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination Dots -->
+            <div class="pagination-dots" id="paginationDots">
+                <div class="dot active" data-index="0"></div>
+                <div class="dot" data-index="1"></div>
+                <div class="dot" data-index="2"></div>
+                <div class="dot" data-index="3"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for Full Details -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 class="modal-title">Amazing Trip to Bali - Full Details</h2>
+            
+            <div class="modal-detail">
+                <p class="modal-text">Embark on an unforgettable 5-day journey through the enchanting island of Bali. This premium package includes luxury accommodation, all meals, and exclusive experiences.</p>
+            </div>
+            
+            <div class="modal-detail">
+                <p class="modal-text">Your adventure begins with a warm welcome at Ngurah Rai International Airport, followed by a scenic drive to your luxury villa with private pool overlooking the ocean.</p>
+            </div>
+            
+            <div class="modal-detail">
+                <p class="modal-text">Day 1: Arrival and relaxation at your villa. Evening welcome dinner with traditional Balinese cuisine and cultural performance.</p>
+            </div>
+            
+            <div class="modal-detail">
+                <p class="modal-text">Day 2: Explore the Sacred Monkey Forest in Ubud, visit ancient temples, and enjoy a traditional cooking class with local ingredients.</p>
+            </div>
+            
+            <div class="modal-detail">
+                <p class="modal-text">Day 3: Sunrise hike at Mount Batur followed by a rejuvenating spa session. Afternoon visit to the iconic Tanah Lot Temple.</p>
+            </div>
+            
+            <div class="modal-detail">
+                <p class="modal-text">Day 4: Adventure day with scuba diving at Nusa Penida to see Manta Rays and underwater coral gardens.</p>
+            </div>
+            
+            <div class="modal-detail">
+                <p class="modal-text">Day 5: Leisure day at Seminyak Beach with complimentary beach activities. Farewell dinner at a cliffside restaurant.</p>
+            </div>
+            
+            <div class="modal-detail">
+                <p class="modal-text">Package price starts at ₹45,000 per person. Limited spots available for this exclusive experience.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const detailCardsWrapper = document.getElementById('detailCardsWrapper');
+        const paginationDots = document.querySelectorAll('.dot');
+        const threeDotMenu = document.getElementById('threeDotMenu');
+        const viewButton = document.getElementById('viewButton');
+        const detailModal = document.getElementById('detailModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Auto-scroll variables
+        let scrollInterval;
+        let currentIndex = 0;
+        const cardWidth = detailCardsWrapper.children[0].offsetWidth + 20; // width + gap
+        
+        // Initialize carousel
+        function initCarousel() {
+            // Set up auto-scroll
+            startAutoScroll();
+            
+            // Set up pagination dot clicks
+            paginationDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const index = parseInt(dot.getAttribute('data-index'));
+                    scrollToCard(index);
+                    resetAutoScroll();
+                });
+            });
+            
+            // Set up manual scroll detection
+            detailCardsWrapper.addEventListener('scroll', updatePagination);
+            
+            // Set up three-dot menu
+            setupThreeDotMenu();
+            
+            // Set up view button
+            setupViewButton();
+            
+            // Set up modal
+            setupModal();
+        }
+        
+        // Start auto-scroll
+        function startAutoScroll() {
+            scrollInterval = setInterval(() => {
+                currentIndex = (currentIndex + 1) % detailCardsWrapper.children.length;
+                scrollToCard(currentIndex);
+            }, 4000); // Scroll every 4 seconds
+        }
+        
+        // Reset auto-scroll timer
+        function resetAutoScroll() {
+            clearInterval(scrollInterval);
+            startAutoScroll();
+        }
+        
+        // Scroll to specific card
+        function scrollToCard(index) {
+            detailCardsWrapper.scrollTo({
+                left: index * cardWidth,
+                behavior: 'smooth'
+            });
+            currentIndex = index;
+            updatePagination();
+        }
+        
+        // Update pagination dots
+        function updatePagination() {
+            const scrollPosition = detailCardsWrapper.scrollLeft;
+            const newIndex = Math.round(scrollPosition / cardWidth);
+            
+            if (newIndex !== currentIndex) {
+                currentIndex = newIndex;
+                paginationDots.forEach((dot, index) => {
+                    if (index === currentIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+        }
+        
+        // Set up three-dot menu
+        function setupThreeDotMenu() {
+            threeDotMenu.addEventListener('click', (e) => {
+                e.stopPropagation();
+                threeDotMenu.classList.toggle('active');
+            });
+            
+            // Close menu when clicking elsewhere
+            document.addEventListener('click', () => {
+                threeDotMenu.classList.remove('active');
+            });
+            
+            // Prevent closing when clicking inside menu
+            document.querySelector('.dropdown-menu').addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+            
+            // Dropdown item actions
+            document.getElementById('editItem').addEventListener('click', () => {
+                alert('Edit action triggered');
+            });
+            
+            document.getElementById('deleteItem').addEventListener('click', () => {
+                if (confirm('Are you sure you want to delete this item?')) {
+                    alert('Item deleted');
+                }
+            });
+            
+            document.getElementById('shareItem').addEventListener('click', () => {
+                alert('Share action triggered');
+            });
+        }
+        
+        // Set up view button
+        function setupViewButton() {
+            viewButton.addEventListener('click', () => {
+                detailModal.style.display = 'flex';
+            });
+        }
+        
+        // Set up modal
+        function setupModal() {
+            closeModal.addEventListener('click', () => {
+                detailModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === detailModal) {
+                    detailModal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('load', initCarousel);
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            clearInterval(scrollInterval);
+            setTimeout(initCarousel, 100);
+        });
+    </script>
+</body>
+</html>
