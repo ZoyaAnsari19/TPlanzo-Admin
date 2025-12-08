@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Meal Management Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Base Colors & Utility Styles */
+        :root {
+            /* Light Theme Variables */
+            --bg-primary-light: #F8FAFF;
+            --text-primary-light: #111111;
+            --text-secondary-light: #64748b;
+            --card-bg-light: #FFFFFF;
+            --primary-light: #2C6EC8;
+            /* Using a placeholder light blue/primary */
+            --accent-light: #16a34a;
+            /* Green for available/success */
+            --light-bg: #f8fafc;
+            --primary-blue: #2563eb;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+            /* Dark Theme Variables (Removed, but keeping for reference to ensure full removal) */
+            /* --bg-primary-dark: #0D1117; */
+            /* --text-primary-dark: #F5F5F5; */
+            /* --text-secondary-dark: #94a3b8; */
+            /* --card-bg-dark: #161B22; */
+            /* --primary-dark: #4C8DFF; */
+            /* --accent-dark: #65D6A6; */
+        }
+
+        /* Global Base */
+        body {
+            background-color: var(--light-bg);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s;
+        }
+
+        /* --- MODAL OVERLAY STYLE (Reusable) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9998;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+        }
+
+
+        /* --- 1. MEAL DETAIL CARD STYLE (Existing - Unchanged) --- */
+        #meal-detail-card {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            z-index: 9999;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 30px 40px;
+            max-width: 700px;
+            width: 90%;
+            margin: auto;
+            display: none;
+            box-sizing: border-box;
+        }
+
+        #meal-detail-card.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+
+        /* --- 2. NEW: EDIT MEAL MODAL STYLE --- */
+        #edit-meal-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            z-index: 9999;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 650px;
+            width: 90%;
+            display: none;
+            box-sizing: border-box;
+        }
+
+        #edit-meal-modal.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* Form Input Styling for consistency */
+        .form-group-edit input,
+        .form-group-edit select,
+        .form-group-edit textarea,
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            margin-top: 5px;
+        }
+
+        .form-group-edit input:focus,
+        .form-group-edit select:focus,
+        .form-group-edit textarea:focus,
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            outline: none;
+        }
+
+        .form-group-edit label,
+        .form-group label {
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 15px;
+            display: block;
+        }
+
+
+        /* --- 3. NEW: DELETE CONFIRMATION MODAL STYLE --- */
+        #delete-confirmation-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            z-index: 9999;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            padding: 25px 30px;
+            max-width: 420px;
+            width: 90%;
+            display: none;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        #delete-confirmation-modal.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* Meal Card Base Styling */
+        .meal-card {
+            display: block;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .meal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* NEW: KPI pastel card styling */
+        .kpi-cards-container {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .kpi-card {
+            flex: 1 1 220px; /* UPDATED: KPI width */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+            min-width: 180px;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Pastel Background Colors */
+        .kpi-card.blue {
+            background-color: #e3f2fd;
+        }
+        .kpi-card.purple {
+            background-color: #f3e5f5;
+        }
+        .kpi-card.green {
+            background-color: #e8f5e9;
+        }
+        .kpi-card.peach {
+            background-color: #fff3e0;
+        }
+        .kpi-card.pink {
+            background-color: #fce4ec;
+        }
+
+        .kpi-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kpi-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .kpi-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0B2545; /* Dark navy */
+            line-height: 1.1;
+        }
+
+        .kpi-icon {
+            font-size: 28px;
+            color: #0B2545; /* Dark navy */
+            align-self: center;
+            flex-shrink: 0;
+        }
+
+
+        /* --- RIGHT-SIDE PANEL STYLES --- */
+        .dashboard-container {
+            display: flex;
+            gap: 25px;
+        }
+
+        .meal-list-section {
+            flex: 1;
+        }
+
+        .order-panel {
+            width: 350px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            /* UPDATED: Changed from height: fit-content to min-height for better responsiveness */
+            min-height: 80vh;
+            position: sticky;
+            top: 25px;
+        }
+        .panel-section {
+            margin-bottom: 25px;
+        }
+
+        .panel-section h3 {
+            color: #1e293b;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* Category Pills */
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .category-pill {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .category-pill.active,
+        .category-pill:hover {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .category-pill.veg {
+            background: rgba(22, 163, 74, 0.1);
+            border-color: rgba(22, 163, 74, 0.2);
+            color: #16a34a;
+        }
+
+        .category-pill.veg.active,
+        .category-pill.veg:hover {
+            background: #16a34a;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .category-pill.non-veg {
+            background: rgba(220, 38, 38, 0.1);
+            border-color: rgba(220, 38, 38, 0.2);
+            color: #dc2626;
+        }
+
+        .category-pill.non-veg.active,
+        .category-pill.non-veg:hover {
+            background: #dc2626;
+            color: white;
+            border-color: #dc2626;
+        }
+
+        /* Meal Type Tabs */
+        .meal-type-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .meal-type-tab {
+            flex: 1;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        .meal-type-tab.active,
+        .meal-type-tab:hover {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        /* Cart Items */
+        .cart-items-container {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-right: 12px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #94a3b8;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1e293b;
+            margin: 0 0 5px 0;
+        }
+
+        .cart-item-price {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .quantity-value {
+            font-size: 14px;
+            font-weight: 500;
+            min-width: 30px;
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .remove-item {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fee2e2;
+            border-radius: 6px;
+            border: none;
+            color: #dc2626;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            padding-top: 15px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary-label {
+            color: #64748b;
+        }
+
+        .summary-value {
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .checkout-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* --- RESPONSIVE RULES --- */
+
+        @media (max-width: 1200px) {
+            .order-panel {
+                width: 300px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .order-panel {
+                width: 100%;
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #main-content {
+                margin-left: 0 !important;
+                padding: 15px !important;
+            }
+
+            .page-header-wrapper {
+                height: 180px !important;
+            }
+
+            .search-button-wrapper {
+                flex-direction: column !important;
+                gap: 15px !important;
+            }
+
+            .search-button-wrapper input {
+                width: 100% !important;
+            }
+
+            .meal-card-body {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .meal-card-action-area {
+                width: 100%;
+                flex-direction: row !important;
+                justify-content: flex-end !important;
+                margin-top: 15px;
+            }
+
+            #meal-detail-card div:nth-child(3) {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+
+            /* Responsive rule for KPI cards on mobile */
+            .kpi-cards-container {
+                flex-direction: column; /* Stack vertically */
+                gap: 15px;
+            }
+        }    </style>
+</head>
+
+<body>
+    <div class="modal-overlay" id="detail-card-overlay"></div>
+    <div class="modal-overlay" id="edit-meal-overlay"></div>
+    <div class="modal-overlay" id="delete-confirmation-overlay"></div>
+    <div id="main-content" style="padding: 25px; margin-top: 50px; margin-left: 220px; transition: margin 0.3s ease;">
+        <header class="page-header-wrapper"
+            style="margin-bottom: 30px; padding: 0; background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); overflow: hidden; height: 260px; position: relative;">
+
+            <div style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; border-radius: 16px; overflow: hidden;">
+
+                <img src="public/meal.jpg" alt="Meal Banner"
+                    style="width: 100%; height: 100%; object-fit: cover; position: absolute; z-index: 1;">
+
+                <div class="meal-banner-overlay"
+                    style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 2; background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 60%);">
+                </div>
+
+                <div style="position: absolute; bottom: 20px; left: 25px; z-index: 3; color: white; line-height: 1.2;">
+                    <h1
+                        style="font-size: 38px; margin: 0; font-weight: 700; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);">
+                        Meal Management</h1>
+                    <p
+                        style="font-size: 17px; margin-top: 5px; font-weight: 400; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);">
+                        Control and monitor today’s meals across the hotel</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="kpi-cards-container">
+            <div class="kpi-card blue">
+                <div class="kpi-text">
+                    <div class="kpi-title">Total Meals</div>
+                    <div class="kpi-number">42</div>
+                </div>
+                <i class="fas fa-utensils kpi-icon"></i>
+            </div>
+
+            <div class="kpi-card purple">
+                <div class="kpi-text">
+                    <div class="kpi-title">Today's Orders</div>
+                    <div class="kpi-number">148</div>
+                </div>
+                <i class="fas fa-shopping-cart kpi-icon"></i>
+            </div>
+
+            <div class="kpi-card green">
+                <div class="kpi-text">
+                    <div class="kpi-title">Avg. Price</div>
+                    <div class="kpi-number">₹480</div>
+                </div>
+                <i class="fas fa-tag kpi-icon"></i>
+            </div>
+
+            <div class="kpi-card peach">
+                <div class="kpi-text">
+                    <div class="kpi-title">Active Specials</div>
+                    <div class="kpi-number">5</div>
+                </div>
+                <i class="fas fa-star kpi-icon"></i>
+            </div>
+        </div>
+        <div class="dashboard-container">
+            <section class="meal-list-card-wrapper"
+                style="background: white; border-radius: 14px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); padding: 20px; margin-bottom: 30px;">
+
+                <div class="search-button-wrapper"
+                    style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+
+                    <button id="addMealBtn" onclick="openModal()" class="btn-add-meal"
+                        style="background-color: #2563eb; color: white; padding: 12px 25px; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 16px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); transition: all 0.3s ease; flex-shrink: 0;"
+                        onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 15px rgba(37, 99, 235, 0.4)';"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 10px rgba(37, 99, 235, 0.3)';">
+                        <i class="fas fa-plus" style="margin-right: 8px;"></i> Add Meal Item
+                    </button>
+
+                    <div style="flex: 1; position: relative;">
+                        <i class="fas fa-search search-icon"
+                            style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 16px;"></i>
+                        <input type="text" placeholder="Search meals by name..."
+                            style="width: 400px; padding: 12px 12px 12px 45px; border: 1px solid #e2e8f0; border-radius: 25px; font-size: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); transition: border-color 0.2s, box-shadow 0.2s;"
+                            onfocus="this.style.borderColor='#2563eb'; this.style.boxShadow='0 0 0 3px rgba(37, 99, 235, 0.2)';"
+                            onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='0 2px 8px rgba(0, 0, 0, 0.05)';">
+                    </div>
+                </div>
+
+                <section class="meal-card-list" id="mealGrid" style="display: block;">
+
+                    <div class="meal-card" data-category="breakfast" data-meal-id="1">
+                        <div class="meal-card-body" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+                            <div style="flex: 0 0 60px;">
+                                <div
+                                    style="width: 60px; height: 60px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); background: linear-gradient(135deg, #f59e0b, #fcd34d); display: flex; align-items: center; justify-content: center; color: white; font-size: 28px;">
+                                    <i class="fas fa-egg"></i>
+                                </div>
+                            </div>
+                            <div style="flex: 1; min-width: 200px;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                    <div>
+                                        <h3 class="meal-name" data-meal-name-id="Classic Pancakes"
+                                            style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">
+                                            Classic Pancakes</h3>
+                                        <div class="meal-rating" style="color: #f59e0b; margin-bottom: 12px; font-weight: 600;">★ 4.8</div>
+                                        <span class="meal-badge" data-meal-status="Available"
+                                            style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; background: rgba(22, 163, 74, 0.1); color: #16a34a; margin-bottom: 12px;">Available</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 15px; font-size: 14px; color: #64748b;">
+                                    <div style="display: flex; align-items: center; gap: 5px;"><span>🍽️</span> 4 Meals
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;"><span>🕒</span> 15 mins</div>
+                                </div>
+                            </div>
+                            <div class="meal-card-action-area"
+                                style="flex: 0 0 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 100%;">
+                                <div class="meal-card-price-text" data-meal-price="450"
+                                    style="font-size: 24px; font-weight: 700; color: #2563eb; margin-bottom: 15px;">₹450
+                                </div>
+
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <button class="btn-view" onclick="event.stopPropagation(); openDetailCard(this);"
+                                        style="padding: 5px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: white; color: #2563eb; border: 2px solid #2563eb; font-size: 13px; transition: all 0.2s ease;">View</button>
+                                    <button class="btn-edit" onclick="event.stopPropagation(); openEditModal(this);"
+                                        style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(37, 99, 235, 0.1); color: #2563eb; border: none; font-size: 13px; transition: all 0.2s ease;">Edit</button>
+                                    <button class="btn-delete" onclick="event.stopPropagation(); openDeleteConfirmation(this);"
+                                        style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(220, 38, 38, 0.1); color: #dc2626; border: none; font-size: 13px; transition: all 0.2s ease;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-card" data-category="breakfast" data-meal-id="2">
+                        <div class="meal-card-body" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+
+                            <div style="flex: 0 0 60px;">
+                                <div
+                                    style="width: 60px; height: 60px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); background: linear-gradient(135deg, #2563eb, #60a5fa); display: flex; align-items: center; justify-content: center; color: white; font-size: 28px;">
+                                    <i class="fas fa-bacon"></i>
+                                </div>
+                            </div>
+
+                            <div style="flex: 1; min-width: 200px;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                    <div>
+                                        <h3 class="meal-name" data-meal-name-id="Full English Breakfast"
+                                            style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">
+                                            Full English Breakfast</h3>
+                                        <div class="meal-rating" style="color: #f59e0b; margin-bottom: 12px; font-weight: 600;">★ 4.6</div>
+                                        <span class="meal-badge" data-meal-status="Unavailable"
+                                            style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; background: rgba(220, 38, 38, 0.1); color: #dc2626; margin-bottom: 12px;">Unavailable</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 15px; font-size: 14px; color: #64748b;">
+                                    <div style="display: flex; align-items: center; gap: 5px;"><span>🍽️</span> 6 Meals
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;"><span>🕒</span> 20 mins</div>
+                                </div>
+                            </div>
+                            <div class="meal-card-action-area"
+                                style="flex: 0 0 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 100%;">
+                                <div class="meal-card-price-text" data-meal-price="550"
+                                    style="font-size: 24px; font-weight: 700; color: #2563eb; margin-bottom: 15px;">₹550
+                                </div>
+
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <button class="btn-view" onclick="event.stopPropagation(); openDetailCard(this);"
+                                        style="padding: 5px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: white; color: #2563eb; border: 2px solid #2563eb; font-size: 13px; transition: all 0.2s ease;">View</button>
+                                    <button class="btn-edit" onclick="event.stopPropagation(); openEditModal(this);"
+                                        style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(37, 99, 235, 0.1); color: #2563eb; border: none; font-size: 13px; transition: all 0.2s ease;">Edit</button>
+                                    <button class="btn-delete" onclick="event.stopPropagation(); openDeleteConfirmation(this);"
+                                        style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(220, 38, 38, 0.1); color: #dc2626; border: none; font-size: 13px; transition: all 0.2s ease;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-card" data-category="lunch" data-meal-id="3">
+                        <div class="meal-card-body" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+
+                            <div style="flex: 0 0 60px;">
+                                <div
+                                    style="width: 60px; height: 60px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); background: linear-gradient(135deg, #16a34a, #4ade80); display: flex; align-items: center; justify-content: center; color: white; font-size: 28px;">
+                                    <i class="fas fa-bowl-food"></i>
+                                </div>
+                            </div>
+
+                            <div style="flex: 1; min-width: 200px;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                    <div>
+                                        <h3 class="meal-name" data-meal-name-id="Gourmet Burger"
+                                            style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">
+                                            Gourmet Burger</h3>
+                                        <div class="meal-rating" style="color: #f59e0b; margin-bottom: 12px; font-weight: 600;">★ 4.7</div>
+                                        <span class="meal-badge" data-meal-status="Available"
+                                            style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; background: rgba(22, 163, 74, 0.1); color: #16a34a; margin-bottom: 12px;">Available</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 15px; font-size: 14px; color: #64748b;">
+                                    <div style="display: flex; align-items: center; gap: 5px;"><span>🍽️</span> 5 Meals
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;"><span>🕒</span> 25 mins</div>
+                                </div>
+                            </div>
+                            <div class="meal-card-action-area"
+                                style="flex: 0 0 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 100%;">
+                                <div class="meal-card-price-text" data-meal-price="650"
+                                    style="font-size: 24px; font-weight: 700; color: #2563eb; margin-bottom: 15px;">₹650
+                                </div>
+
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <button class="btn-view" onclick="event.stopPropagation(); openDetailCard(this);"
+                                        style="padding: 5px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: white; color: #2563eb; border: 2px solid #2563eb; font-size: 13px; transition: all 0.2s ease;">View</button>
+                                    <button class="btn-edit" onclick="event.stopPropagation(); openEditModal(this);"
+                                        style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(37, 99, 235, 0.1); color: #2563eb; border: none; font-size: 13px; transition: all 0.2s ease;">Edit</button>
+                                    <button class="btn-delete" onclick="event.stopPropagation(); openDeleteConfirmation(this);"
+                                        style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(220, 38, 38, 0.1); color: #dc2626; border: none; font-size: 13px; transition: all 0.2s ease;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-card" data-category="dessert" data-meal-id="4">
+                        <div class="meal-card-body" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+
+                            <div style="flex: 0 0 60px;">
+                                <div
+                                    style="width: 60px; height: 60px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); background: linear-gradient(135deg, #f97316, #fcd34d); display: flex; align-items: center; justify-content: center; color: white; font-size: 28px;">
+                                    <i class="fas fa-cake-candles"></i>
+                                </div>
+                            </div>
+
+                            <div style="flex: 1; min-width: 200px;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                    <div>
+                                        <h3 class="meal-name" data-meal-name-id="Chocolate Lava Cake"
+                                            style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">
+                                            Chocolate Lava Cake</h3>
+                                        <div class="meal-rating" style="color: #f59e0b; margin-bottom: 12px; font-weight: 600;">★ 4.9</div>
+                                        <span class="meal-badge" data-meal-status="Available"
+                                            style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; background: rgba(22, 163, 74, 0.1); color: #16a34a; margin-bottom: 12px;">Available</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 15px; font-size: 14px; color: #64748b;">
+                                    <div style="display: flex; align-items: center; gap: 5px;"><span>🍽️</span> 3 Meals
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;"><span>🕒</span> 10 mins</div>
+                                </div>
+                            </div>
+                            <div class="meal-card-action-area"
+                                style="flex: 0 0 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 100%;">
+                                <div class="meal-card-price-text" data-meal-price="350"
+                                    style="font-size: 24px; font-weight: 700; color: #2563eb; margin-bottom: 15px;">₹350
+                                </div>
+
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <button class="btn-view" onclick="event.stopPropagation(); openDetailCard(this);"
+                                        style="padding: 5px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: white; color: #2563eb; border: 2px solid #2563eb; font-size: 13px; transition: all 0.2s ease;">View</button>
+                                    <button class="btn-edit" onclick="event.stopPropagation(); openEditModal(this);"
+                                        style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(37, 99, 235, 0.1); color: #2563eb; border: none; font-size: 13px; transition: all 0.2s ease;">Edit</button>
+                                    <button class="btn-delete" onclick="event.stopPropagation(); openDeleteConfirmation(this);"
+                                        style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(220, 38, 38, 0.1); color: #dc2626; border: none; font-size: 13px; transition: all 0.2s ease;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="no-meals-message" style="color: #64748b; font-style: italic; margin-top: 15px; display: none;">No
+                        meals found</p>
+
+                    </section>
+                </section>
+            </section>
+
+            <aside class="order-panel">
+                <div class="panel-section">
+                    <h3>Meal Categories</h3>
+                    <div class="category-pills">
+                        <div class="category-pill veg active" data-category="veg">
+                            <i class="fas fa-leaf"></i>
+                            <span>Veg</span>
+                        </div>
+                        <div class="category-pill non-veg" data-category="non-veg">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <span>Non-Veg</span>
+                        </div>
+                        <div class="category-pill" data-category="desserts">
+                            <i class="fas fa-cake-candles"></i>
+                            <span>Desserts</span>
+                        </div>
+                        <div class="category-pill" data-category="beverages">
+                            <i class="fas fa-wine-glass"></i>
+                            <span>Beverages</span>
+                        </div>
+                        <div class="category-pill" data-category="snacks">
+                            <i class="fas fa-cookie-bite"></i>
+                            <span>Snacks</span>
+                        </div>
+                        <div class="category-pill" data-category="special">
+                            <i class="fas fa-star"></i>
+                            <span>Special Meals</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REMOVED: Meal Timing section -->
+
+                <div class="panel-section">
+                    <h3>Your Order</h3>
+                    <div class="cart-items-container">
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <i class="fas fa-egg"></i>
+                            </div>
+                            <div class="cart-item-details">
+                                <h4 class="cart-item-name">Classic Pancakes</h4>
+                                <div class="cart-item-price">₹450</div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity-value">2</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="remove-item">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <i class="fas fa-bowl-food"></i>
+                            </div>
+                            <div class="cart-item-details">
+                                <h4 class="cart-item-name">Gourmet Burger</h4>
+                                <div class="cart-item-price">₹650</div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn minus">-</button>
+                                    <span class="quantity-value">1</span>
+                                    <button class="quantity-btn plus">+</button>
+                                </div>
+                                <button class="remove-item">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value">₹1,550</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Tax</span>
+                            <span class="summary-value">₹155</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Total</span>
+                            <span>₹1,705</span>
+                        </div>
+                        <button class="checkout-btn">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+        <div id="meal-detail-card" class="">
+            <button onclick="closeDetailCard()"
+                style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; color: #7f8c8d; cursor: pointer; transition: color 0.2s;">
+                <i class="fas fa-times-circle"></i>
+            </button>
+
+            <h2 id="detail-title"
+                style="color: #1e293b; font-size: 30px; margin-top: 0; margin-bottom: 5px; font-weight: 700;">Meal Title
+            </h2>
+            <div style="display: flex; align-items: baseline; margin-bottom: 20px;">
+                <p id="detail-category"
+                    style="color: #64748b; font-size: 14px; font-weight: 500; margin-right: 15px; padding-right: 15px; border-right: 1px solid #e2e8f0;">
+                    Category</p>
+                <p style="color: #2563eb; font-size: 24px; font-weight: 700; margin: 0;"><span
+                        id="detail-price">₹0.00</span></p>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+                <div>
+                    <h4 style="color: #34495e; margin-top: 0; margin-bottom: 10px; font-size: 18px;"><i
+                            class="fas fa-seedling" style="margin-right: 8px; color: #16a34a;"></i> Ingredients</h4>
+                    <p id="detail-ingredients" style="color: #7f8c8d; font-size: 15px; line-height: 1.6;">Flour, eggs,
+                        milk, sugar, baking powder, maple syrup, mixed berries.</p>
+                </div>
+                <div>
+                    <h4 style="color: #34495e; margin-top: 0; margin-bottom: 10px; font-size: 18px;"><i
+                            class="fas fa-chart-line" style="margin-right: 8px; color: #ea580c;"></i> Key Metrics</h4>
+                    <p style="color: #7f8c8d; font-size: 15px; margin-bottom: 8px;">**Stock:** <span id="detail-stock"
+                            style="font-weight: 600; color: #16a34a;">25 servings</span></p>
+                    <p style="color: #7f8c8d; font-size: 15px; margin-bottom: 8px;">**Today's Orders:** <span
+                            id="detail-orders" style="font-weight: 600; color: #2563eb;">18 orders</span></p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; text-align: right;">
+                <button onclick="closeDetailCard()"
+                    style="background-color: #2563eb; color: white; padding: 10px 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 16px; transition: background-color 0.2s;">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+
+        <div id="add-meal-modal"
+            style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(4px);">
+            <div id="modal-content"
+                style="background-color: #fefefe; margin: 10% auto; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); transform: scale(0.9); opacity: 0; transition: transform 0.3s ease-out, opacity 0.3s ease-out;">
+
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0;">
+                    <h2 style="margin: 0; color: #1e293b; font-weight: 600;">Add New Meal Item</h2>
+                    <span onclick="closeModal()"
+                        style="color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; transition: color 0.2s;">&times;</span>
+                </div>
+
+                <form style="display: flex; flex-direction: column; gap: 15px;">
+                    <div class="sidebar-content">
+                        <div class="form-group">
+                            <label for="meal-name">Meal Name</label>
+                            <input type="text" id="meal-name" name="mealName" placeholder="e.g., Paneer Tikka Masala"
+                                required>
+                            <input type="hidden" id="meal-id" name="mealId" value="">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="meal-price">Price (in INR)</label>
+                            <input type="number" id="meal-price" name="mealPrice" placeholder="e.g., 350" required
+                                min="10">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="meal-category">Meal Category</label>
+                            <select id="meal-category" name="mealCategory" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="Veg">Vegetarian</option>
+                                <option value="NonVeg">Non-Vegetarian</option>
+                                <option value="Dessert">Dessert / Sweet</option>
+                                <option value="Beverage">Beverage</option>
+                                <option value="Appetizer">Appetizer</option>
+                            </select>
+                        </div>
+
+                        <!-- REMOVED: Meal Timing and Description fields as per requirements -->
+                    </div>
+                    <div class="sidebar-footer"
+                        style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 5px;">
+                        <button type="button" class="btn-cancel" onclick="closeMealForm()"
+                            style="padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 600; background: #e2e8f0; color: #475569; border: none; transition: background-color 0.2s;">Cancel</button>
+                        <button type="submit" class="btn-save" id="save-button"
+                            style="background-color: #16a34a; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 600; transition: background-color 0.2s;">Save Meal</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <div id="edit-meal-modal" class="">
+
+            <button onclick="closeEditModal()"
+                style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; color: #7f8c8d; cursor: pointer; transition: color 0.2s;">
+                <i class="fas fa-times-circle"></i>
+            </button>
+
+            <h2 id="edit-title"
+                style="color: #1e293b; font-size: 30px; margin-top: 0; margin-bottom: 25px; font-weight: 700;">
+                Edit Meal Item
+            </h2>
+            <form id="editMealForm" style="display: flex; flex-direction: column; gap: 20px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group-edit">
+                        <label for="edit-meal-name">Meal Name</label>
+                        <input type="text" id="edit-meal-name" required>
+                    </div>
+
+                    <div class="form-group-edit">
+                        <label for="edit-meal-category">Category</label>
+                        <select id="edit-meal-category" required>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Dessert">Dessert</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-edit">
+                        <label for="edit-meal-price">Price (₹)</label>
+                        <input type="number" id="edit-meal-price" required min="10">
+                    </div>
+
+                    <!-- REMOVED: Meal Timing and Status fields -->
+                </div>
+
+                <!-- REMOVED: Description and Ingredients fields -->
+
+                <input type="hidden" id="edit-meal-id-tracker">
+
+                <div
+                    style="margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 20px; text-align: right; display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn-cancel" onclick="closeEditModal()"
+                        style="padding: 10px 20px; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 600; background: #e2e8f0; color: #475569; border: none; transition: background-color 0.2s;">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        style="background-color: #2563eb; color: white; padding: 10px 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 16px; transition: background-color 0.2s;">
+                        <i class="fas fa-save" style="margin-right: 5px;"></i> Update Meal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- FIX: Delete popup trigger -->
+    <div id="delete-confirmation-modal" class="">
+
+        <button onclick="closeDeleteConfirmation()"
+            style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; color: #7f8c8d; cursor: pointer; transition: color 0.2s;">
+            <i class="fas fa-times-circle"></i>
+        </button>
+
+        <h3 style="color: #dc2626; font-size: 26px; margin-top: 0; margin-bottom: 10px; font-weight: 700;">
+            <i class="fas fa-exclamation-triangle" style="margin-right: 10px;"></i> Confirm Delete
+        </h3>
+        <p id="delete-meal-message" style="color: #333; font-size: 16px; margin-bottom: 30px;">
+            Are you sure you want to delete <span id="meal-name-to-delete" style="font-weight: 700;">this meal</span>?
+            This action cannot be undone.
+        </p>
+
+        <input type="hidden" id="delete-meal-id-tracker">
+
+        <div style="display: flex; justify-content: center; gap: 15px;">
+            <button type="button" class="btn-cancel" onclick="closeDeleteConfirmation()"
+                style="padding: 10px 20px; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 600; background: #e2e8f0; color: #475569; border: none; transition: background-color 0.2s;">
+                Cancel
+            </button>
+            <button type="button" onclick="deleteMealConfirmed()"
+                style="background-color: #dc2626; color: white; padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 16px; transition: background-color 0.2s;">
+                <i class="fas fa-trash-alt" style="margin-right: 5px;"></i> Delete Meal
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data structure for the detail card population. Added more fields for edit form simulation.
+        const mealData = {
+            'Classic Pancakes': {
+                id: '1',
+                category: 'Breakfast',
+                price: 450,
+                stock: '25 servings',
+                orders: '18 orders'
+            },
+            'Full English Breakfast': {
+                id: '2',
+                category: 'Breakfast',
+                price: 550,
+                stock: '40 servings',
+                orders: '10 orders'
+            },
+            'Gourmet Burger': {
+                id: '3',
+                category: 'Lunch',
+                price: 650,
+                stock: '50 servings',
+                orders: '22 orders'
+            },
+            'Chocolate Lava Cake': {
+                id: '4',
+                category: 'Dessert',
+                price: 350,
+                stock: '30 servings',
+                orders: '15 orders'
+            }
+        };
+
+        // NEW: Define meal categories for filtering
+        const meals = [
+            {
+                id: '1',
+                name: 'Classic Pancakes',
+                category: 'Dessert',
+                element: null
+            },
+            {
+                id: '2',
+                name: 'Full English Breakfast',
+                category: 'Non-Veg',
+                element: null
+            },
+            {
+                id: '3',
+                name: 'Gourmet Burger',
+                category: 'Non-Veg',
+                element: null
+            },
+            {
+                id: '4',
+                name: 'Chocolate Lava Cake',
+                category: 'Dessert',
+                element: null
+            }
+        ];
+
+        // NEW: Initialize meal elements
+        document.addEventListener('DOMContentLoaded', function() {
+            meals.forEach(meal => {
+                meal.element = document.querySelector(`.meal-card[data-meal-id="${meal.id}"]`);
+            });
+            
+            // NEW: Add event listener for search input
+            const searchInput = document.querySelector('.search-button-wrapper input');
+            searchInput.addEventListener('input', filterMeals);
+        });
+        
+        // NEW: Handle add meal form submission
+        // UPDATED: Simplified to only include name, price, and category fields
+        document.getElementById('add-meal-modal').querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const mealName = document.getElementById('meal-name').value;
+            const mealPrice = document.getElementById('meal-price').value;
+            const mealCategory = document.getElementById('meal-category').value;
+            
+            if (mealName && mealPrice && mealCategory) {
+                // Create new meal object
+                const newMeal = {
+                    id: 'meal-' + Date.now(), // Unique ID
+                    name: mealName,
+                    category: mealCategory,
+                    element: null
+                };
+                
+                // Add to meals array
+                meals.push(newMeal);
+                
+                // Create new meal card HTML
+                const mealGrid = document.getElementById('mealGrid');
+                const mealCard = document.createElement('div');
+                mealCard.className = 'meal-card';
+                mealCard.setAttribute('data-meal-id', newMeal.id);
+                mealCard.setAttribute('data-category', newMeal.category.toLowerCase());
+                
+                // Simple icon based on category
+                let iconClass = 'fa-utensils';
+                let iconBg = 'linear-gradient(135deg, #f59e0b, #fcd34d)';
+                if (newMeal.category === 'Non-Veg') {
+                    iconClass = 'fa-drumstick-bite';
+                    iconBg = 'linear-gradient(135deg, #dc2626, #f87171)';
+                } else if (newMeal.category === 'Dessert') {
+                    iconClass = 'fa-cake-candles';
+                    iconBg = 'linear-gradient(135deg, #f97316, #fdba74)';
+                }
+                
+                mealCard.innerHTML = `
+                    <div class="meal-card-body" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+                        <div style="flex: 0 0 60px;">
+                            <div
+                                style="width: 60px; height: 60px; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); background: ${iconBg}; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px;">
+                                <i class="fas ${iconClass}"></i>
+                            </div>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <h3 class="meal-name" data-meal-name-id="${mealName}"
+                                        style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 8px 0;">
+                                        ${mealName}</h3>
+                                    <div class="meal-rating" style="color: #f59e0b; margin-bottom: 12px; font-weight: 600;">★ 4.5</div>
+                                    <span class="meal-badge" data-meal-status="Available"
+                                        style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; background: rgba(22, 163, 74, 0.1); color: #16a34a; margin-bottom: 12px;">Available</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 15px; font-size: 14px; color: #64748b;">
+                                <div style="display: flex; align-items: center; gap: 5px;"><span>🍽️</span> 4 Meals
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 5px;"><span>🕒</span> 15 mins</div>
+                            </div>
+                        </div>
+                        <div class="meal-card-action-area"
+                            style="flex: 0 0 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 100%;">
+                            <div class="meal-card-price-text" data-meal-price="${mealPrice}"
+                                style="font-size: 24px; font-weight: 700; color: #2563eb; margin-bottom: 15px;">₹${mealPrice}
+                            </div>
+
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <button class="btn-view" onclick="event.stopPropagation(); openDetailCard(this);"
+                                    style="padding: 5px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: white; color: #2563eb; border: 2px solid #2563eb; font-size: 13px; transition: all 0.2s ease;">View</button>
+                                <button class="btn-edit" onclick="event.stopPropagation(); openEditModal(this);"
+                                    style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(37, 99, 235, 0.1); color: #2563eb; border: none; font-size: 13px; transition: all 0.2s ease;">Edit</button>
+                                <button class="btn-delete" onclick="event.stopPropagation(); openDeleteConfirmation(this);"
+                                    style="padding: 7px 12px; border-radius: 18px; font-weight: 600; cursor: pointer; background: rgba(220, 38, 38, 0.1); color: #dc2626; border: none; font-size: 13px; transition: all 0.2s ease;">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add to the beginning of the meal grid
+                mealGrid.insertBefore(mealCard, mealGrid.firstChild);
+                
+                // Update the meal element reference
+                newMeal.element = mealCard;
+                
+                // Close the modal and reset form
+                closeModal();
+                this.reset();
+                
+                // Re-attach event listeners for the new buttons
+                attachEventListenersToMealCard(mealCard);
+            }
+        });
+        
+        // Helper function to attach event listeners to newly created meal cards
+        function attachEventListenersToMealCard(card) {
+            const viewBtn = card.querySelector('.btn-view');
+            const editBtn = card.querySelector('.btn-edit');
+            const deleteBtn = card.querySelector('.btn-delete');
+            
+            if (viewBtn) viewBtn.onclick = function(e) { e.stopPropagation(); openDetailCard(this); };
+            if (editBtn) editBtn.onclick = function(e) { e.stopPropagation(); openEditModal(this); };
+            if (deleteBtn) deleteBtn.onclick = function(e) { e.stopPropagation(); openDeleteConfirmation(this); };
+        }        // --- Utility Functions for Scroll Lock ---
+        function lockBodyScroll() {
+            document.body.style.overflow = 'hidden';
+            document.body.style.position = 'fixed';
+            document.body.style.width = '100%';
+        }
+
+        function unlockBodyScroll() {
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.width = '';
+        }
+
+        // --- Add Meal Modal Functions (openModal, closeModal, closeMealForm) ---
+        function openModal() {
+            const modal = document.getElementById('add-meal-modal');
+            const modalContent = document.getElementById('modal-content');
+            modal.style.display = 'flex';
+            lockBodyScroll();
+            setTimeout(() => {
+                modalContent.style.transform = 'scale(1)';
+                modalContent.style.opacity = '1';
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('add-meal-modal');
+            const modalContent = document.getElementById('modal-content');
+
+            modalContent.style.transform = 'scale(0.9)';
+            modalContent.style.opacity = '0';
+
+            setTimeout(() => {
+                modal.style.display = 'none';
+                unlockBodyScroll();
+            }, 300);
+        }
+
+        function closeMealForm() {
+            closeModal();
+        }
+
+        // --- Meal Detail Modal Functions (openDetailCard, closeDetailCard) ---
+        function openDetailCard(button) {
+            const detailCard = document.getElementById('meal-detail-card');
+            const overlay = document.getElementById('detail-card-overlay');
+            const card = button.closest('.meal-card');
+            const mealName = card.querySelector('.meal-name').getAttribute('data-meal-name-id');
+            const data = mealData[mealName];
+
+            if (!data) {
+                alert('Detail card data not found for ' + mealName);
+                return;
+            }
+
+            // Populate the card details
+            document.getElementById('detail-title').innerText = mealName;
+            document.getElementById('detail-price').innerText = `₹${data.price}`;
+            document.getElementById('detail-category').innerText = data.category;
+            document.getElementById('detail-ingredients').innerText = data.ingredients;
+            document.getElementById('detail-stock').innerText = data.stock;
+            document.getElementById('detail-orders').innerText = data.orders;
+
+
+            overlay.style.display = 'block';
+            detailCard.style.display = 'block';
+            lockBodyScroll();
+
+            setTimeout(() => {
+                detailCard.classList.add('active');
+                overlay.classList.add('active');
+            }, 10);
+        }
+
+        function closeDetailCard() {
+            const detailCard = document.getElementById('meal-detail-card');
+            const overlay = document.getElementById('detail-card-overlay');
+
+            detailCard.classList.remove('active');
+            overlay.classList.remove('active');
+
+            setTimeout(() => {
+                detailCard.style.display = 'none';
+                overlay.style.display = 'none';
+                unlockBodyScroll();
+            }, 300);
+        }
+        document.getElementById('detail-card-overlay').addEventListener('click', closeDetailCard);
+
+        // ===========================================
+        // --- NEW: EDIT MEAL MODAL FUNCTIONS ---
+        // ===========================================
+        // UPDATED: Edit Meal modal fields simplified
+
+        function openEditModal(button) {
+            const editModal = document.getElementById('edit-meal-modal');
+            const overlay = document.getElementById('edit-meal-overlay');
+            const card = button.closest('.meal-card');
+            const mealName = card.querySelector('.meal-name').getAttribute('data-meal-name-id');
+            const data = mealData[mealName];
+
+            if (!data) {
+                alert('Edit data not found for ' + mealName);
+                return;
+            }
+
+            // Populate form fields
+            document.getElementById('edit-meal-name').value = mealName;
+            document.getElementById('edit-meal-category').value = data.category;
+            document.getElementById('edit-meal-price').value = data.price;
+            document.getElementById('edit-meal-id-tracker').value = data.id;
+
+            overlay.style.display = 'block';
+            editModal.style.display = 'block';
+            lockBodyScroll();
+
+            setTimeout(() => {
+                editModal.classList.add('active');
+                overlay.classList.add('active');
+            }, 10);
+        }
+
+        function closeEditModal() {
+            const editModal = document.getElementById('edit-meal-modal');
+            const overlay = document.getElementById('edit-meal-overlay');
+
+            editModal.classList.remove('active');
+            overlay.classList.remove('active');
+
+            setTimeout(() => {
+                editModal.style.display = 'none';
+                overlay.style.display = 'none';
+                unlockBodyScroll();
+            }, 300);
+        }
+
+        document.getElementById('editMealForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const mealId = document.getElementById('edit-meal-id-tracker').value;
+            const newName = document.getElementById('edit-meal-name').value;
+            const newCategory = document.getElementById('edit-meal-category').value;
+            const newPrice = document.getElementById('edit-meal-price').value;
+
+            // In a real app, you would send this data to a server
+            alert(`Meal ID: ${mealId} updated! New Name: ${newName}`);
+
+            // DEMO: Update the meal card on the UI
+            const mealCard = document.querySelector(`.meal-card[data-meal-id="${mealId}"]`);
+            if (mealCard) {
+                // Update name
+                const mealCardName = mealCard.querySelector('.meal-name');
+                if (mealCardName) {
+                    mealCardName.setAttribute('data-meal-name-id', newName);
+                    mealCardName.innerText = newName;
+                }
+                
+                // Update price
+                const mealCardPrice = mealCard.querySelector('.meal-card-price-text');
+                if (mealCardPrice) {
+                    mealCardPrice.setAttribute('data-meal-price', newPrice);
+                    mealCardPrice.innerText = '₹' + newPrice;
+                }
+                
+                // Update category
+                mealCard.setAttribute('data-category', newCategory.toLowerCase());
+            }
+
+            closeEditModal();
+        });
+
+        document.getElementById('edit-meal-overlay').addEventListener('click', closeEditModal);
+
+
+        // ===========================================
+        // --- NEW: DELETE CONFIRMATION FUNCTIONS ---
+        // ===========================================
+
+        function openDeleteConfirmation(button) {
+            const deleteModal = document.getElementById('delete-confirmation-modal');
+            const overlay = document.getElementById('delete-confirmation-overlay');
+            const card = button.closest('.meal-card');
+            const mealName = card.querySelector('.meal-name').getAttribute('data-meal-name-id');
+            const mealId = card.getAttribute('data-meal-id');
+
+            // Populate the confirmation message
+            document.getElementById('meal-name-to-delete').innerText = mealName;
+            document.getElementById('delete-meal-id-tracker').value = mealId; // Store ID for deletion logic
+
+            overlay.style.display = 'block';
+            deleteModal.style.display = 'block';
+            lockBodyScroll();
+
+            setTimeout(() => {
+                deleteModal.classList.add('active');
+                overlay.classList.add('active');
+            }, 10);
+        }
+
+        function closeDeleteConfirmation() {
+            const deleteModal = document.getElementById('delete-confirmation-modal');
+            const overlay = document.getElementById('delete-confirmation-overlay');
+
+            deleteModal.classList.remove('active');
+            overlay.classList.remove('active');
+
+            setTimeout(() => {
+                deleteModal.style.display = 'none';
+                overlay.style.display = 'none';
+                unlockBodyScroll();
+            }, 300);
+        }
+
+        // Final action for delete (simulated functional requirement)
+        function deleteMealConfirmed() {
+            const mealIdToDelete = document.getElementById('delete-meal-id-tracker').value;
+
+            // DEMO: Simulate deletion by removing the card from the UI
+            const mealCard = document.querySelector(`.meal-card[data-meal-id="${mealIdToDelete}"]`);
+            if (mealCard) {
+                mealCard.style.opacity = '0';
+                mealCard.style.height = '0';
+                mealCard.style.margin = '0';
+                mealCard.style.padding = '0';
+                mealCard.style.overflow = 'hidden';
+
+                setTimeout(() => {
+                    mealCard.remove();
+                    alert(`Meal ID: ${mealIdToDelete} has been deleted successfully!`);
+                }, 400);
+            }
+
+            closeDeleteConfirmation();
+        }
+
+        document.getElementById('delete-confirmation-overlay').addEventListener('click', closeDeleteConfirmation);
+
+        // ===========================================
+        // --- NEW: RIGHT-SIDE PANEL FUNCTIONS ---
+        // ===========================================
+
+        // NEW: Category filter functionality
+        let activeCategory = null;
+        document.querySelectorAll('.category-pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                // Remove active class from all pills
+                document.querySelectorAll('.category-pill').forEach(p => {
+                    p.classList.remove('active');
+                });
+                
+                const category = this.getAttribute('data-category');
+                
+                // Toggle category filter
+                if (activeCategory === category) {
+                    activeCategory = null;
+                    this.classList.remove('active');
+                } else {
+                    activeCategory = category;
+                    this.classList.add('active');
+                }
+                
+                filterMeals();
+            });
+        });
+
+        // NEW: Filter meals based on active category and search term
+        // UPDATED: Simplified to only search by name
+        function filterMeals() {
+            const searchTerm = document.querySelector('.search-button-wrapper input').value.toLowerCase();
+            let visibleMealCount = 0;
+            
+            meals.forEach(meal => {
+                let showMeal = true;
+                
+                // Apply search filter
+                if (searchTerm) {
+                    const mealName = meal.name.toLowerCase();
+                    showMeal = mealName.includes(searchTerm);
+                }
+                
+                // Apply category filter
+                if (showMeal && activeCategory) {
+                    // Handle special category mappings
+                    if (activeCategory === 'veg') {
+                        showMeal = meal.category !== 'Non-Veg';
+                    } else if (activeCategory === 'non-veg') {
+                        showMeal = meal.category === 'Non-Veg';
+                    } else if (activeCategory === 'desserts') {
+                        showMeal = meal.category === 'Dessert';
+                    } else {
+                        showMeal = meal.category.toLowerCase().includes(activeCategory);
+                    }
+                }
+                
+                // Show or hide meal card
+                if (showMeal) {
+                    meal.element.style.display = 'block';
+                    visibleMealCount++;
+                } else {
+                    meal.element.style.display = 'none';
+                }
+            });
+            
+            // Show/hide "No meals found" message
+            const noMealsMessage = document.getElementById('no-meals-message');
+            if (visibleMealCount === 0 && searchTerm) {
+                noMealsMessage.style.display = 'block';
+            } else {
+                noMealsMessage.style.display = 'none';
+            }
+        }
+
+        // Quantity Controls
+        document.addEventListener('click', function(e) {
+            // Plus button
+            if (e.target.classList.contains('plus') || (e.target.parentElement && e.target.parentElement.classList.contains('plus'))) {
+                const btn = e.target.classList.contains('plus') ? e.target : e.target.parentElement;
+                const quantityControl = btn.closest('.quantity-control');
+                const valueElement = quantityControl.querySelector('.quantity-value');
+                let value = parseInt(valueElement.textContent);
+                valueElement.textContent = value + 1;
+            }
+            
+            // Minus button
+            if (e.target.classList.contains('minus') || (e.target.parentElement && e.target.parentElement.classList.contains('minus'))) {
+                const btn = e.target.classList.contains('minus') ? e.target : e.target.parentElement;
+                const quantityControl = btn.closest('.quantity-control');
+                const valueElement = quantityControl.querySelector('.quantity-value');
+                let value = parseInt(valueElement.textContent);
+                if (value > 1) {
+                    valueElement.textContent = value - 1;
+                }
+            }
+        });
+
+        // Remove item from cart
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const cartItem = this.closest('.cart-item');
+                cartItem.style.opacity = '0';
+                setTimeout(() => {
+                    cartItem.remove();
+                    // In a real app, you would update the cart total here
+                }, 300);
+            });
+        });
+
+    </script></body>
+
+</html>

@@ -1,2298 +1,3231 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maldives Royal Retreat - TPlanzo</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TPlanzo-Destination</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <style>
-        :root {
-            /* Light Theme Variables */
-            --bg-primary-light: #F8FAFF;
-            --text-primary-light: #111111;
-            --card-bg-light: #FFFFFF;
-            --primary-light: #2C6EC8;
-            --accent-light: #2C5942;
-            --shadow-light: rgba(0,0,0,0.1);
-            
-            /* Dark Theme Variables */
-            --bg-primary-dark: #0D1117;
-            --text-primary-dark: #F5F5F5;
-            --card-bg-dark: #161B22;
-            --primary-dark: #4C8DFF;
-            --accent-dark: #65D6A6;
-            --glow-dark: rgba(44,110,200,0.4);
-            
-            /* Common Variables */
-            --sidebar-width-expanded: 250px;
-            --sidebar-width-collapsed: 70px;
-            --topbar-height: 70px;
-            --transition-speed: 0.3s;
-            --border-radius: 16px;
-        }
+      :root {
+        /* Light Theme Variables */
+        --bg-primary-light: #f8faff;
+        --text-primary-light: #111111;
+        --card-bg-light: #ffffff;
+        --primary-light: #2c6ec8;
+        --accent-light: #2c5942;
+        --shadow-light: rgba(0, 0, 0, 0.1);
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        /* Dark Theme Variables */
+        --bg-primary-dark: #0d1117;
+        --text-primary-dark: #f5f5f5;
+        --card-bg-dark: #161b22;
+        --primary-dark: #4c8dff;
+        --accent-dark: #65d6a6;
+        --glow-dark: rgba(44, 110, 200, 0.4);
 
-        body {
-            background-color: var(--bg-primary-light);
-            color: var(--text-primary-light);
-            transition: background-color var(--transition-speed), color var(--transition-speed);
-            min-height: 100vh;
-        }
+        /* Common Variables */
+        --sidebar-width-expanded: 250px;
+        --sidebar-width-collapsed: 70px;
+        --topbar-height: 70px;
+        --transition-speed: 0.3s;
+        --border-radius: 16px;
+      }
 
-        body.dark-mode {
-            background-color: var(--bg-primary-dark);
-            color: var(--text-primary-dark);
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
 
-        /* Layout adjustments for fixed top bar and sidebar */
-        .main-content {
-            margin-top: var(--topbar-height);
-            margin-left: var(--sidebar-width-expanded);
-            padding: 30px;
-            transition: margin-left var(--transition-speed);
-        }
+      body {
+        background-color: var(--bg-primary-light);
+        color: var(--text-primary-light);
+        transition: background-color var(--transition-speed),
+          color var(--transition-speed);
+        min-height: 100vh;
+      }
 
+      body.dark-mode {
+        background-color: var(--bg-primary-dark);
+        color: var(--text-primary-dark);
+      }
+
+      /* Layout adjustments for fixed top bar and sidebar */
+      .main-content {
+        margin-top: var(--topbar-height);
+        margin-left: var(--sidebar-width-expanded);
+        padding: 30px;
+        transition: margin-left var(--transition-speed);
+      }
+
+      body.sidebar-collapsed .main-content {
+        margin-left: var(--sidebar-width-collapsed);
+      }
+
+      /* Banner Section */
+      .banner-container {
+        position: relative;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        height: 260px;
+        background-color: #f0f9ff;
+      }
+
+      body.dark-mode .banner-container {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        background-color: #1e293b;
+      }
+
+      .banner-image {
+        width: 100%;
+        background: linear-gradient(120deg, #0ea5e9, #3b82f6, #6366f1);
+        background-size: 200% 200%;
+        animation: gradientShift 8s ease infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .banner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.7),
+          transparent 60%
+        );
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .banner-content {
+        color: white;
+      }
+
+      .banner-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .destination-title {
+        font-size: 32px;
+        font-weight: 700;
+      }
+
+      .banner-badges {
+        display: flex;
+        gap: 10px;
+      }
+
+      .badge {
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .badge-active {
+        background: linear-gradient(to right, #10b981, #34d399);
+        color: #065f46;
+      }
+
+      .badge-premium {
+        background: linear-gradient(to right, #f59e0b, #fbbf24);
+        color: #78350f;
+      }
+
+      .banner-info {
+        display: flex;
+        gap: 25px;
+        font-size: 15px;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Overview Cards */
+      .overview-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .overview-card {
+        background: var(--card-bg-light);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      body.dark-mode .overview-card {
+        background: var(--card-bg-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .overview-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      body.dark-mode .overview-card:hover {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .card-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+
+      .icon-1 {
+        background: rgba(44, 110, 200, 0.1);
+        color: var(--primary-light);
+      }
+
+      body.dark-mode .icon-1 {
+        background: rgba(76, 141, 255, 0.2);
+        color: var(--primary-dark);
+      }
+
+      .icon-2 {
+        background: rgba(44, 89, 66, 0.1);
+        color: var(--accent-light);
+      }
+
+      body.dark-mode .icon-2 {
+        background: rgba(101, 214, 166, 0.2);
+        color: var(--accent-dark);
+      }
+
+      .icon-3 {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+      }
+
+      body.dark-mode .icon-3 {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+      }
+
+      .icon-4 {
+        background: rgba(139, 92, 246, 0.1);
+        color: #8b5cf6;
+      }
+
+      body.dark-mode .icon-4 {
+        background: rgba(139, 92, 246, 0.2);
+        color: #c4b5fd;
+      }
+
+      .card-value {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .card-label {
+        font-size: 15px;
+        color: #64748b;
+      }
+
+      body.dark-mode .card-label {
+        color: #94a3b8;
+      }
+
+      /* KPI Cards Section */
+      .kpi-cards {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+
+      .kpi-card {
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        height: 180px;
+        display: flex;
+        align-items: center;
+      }
+
+      .kpi-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      body.dark-mode .kpi-card:hover {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Individual KPI Card Colors */
+      .kpi-card:nth-child(1) {
+        background: #dbeafe; /* Light blue */
+      }
+
+      .kpi-card:nth-child(2) {
+        background: #e0e7ff; /* Light purple */
+      }
+
+      .kpi-card:nth-child(3) {
+        background: #dcfce7; /* Light green */
+      }
+
+      .kpi-card:nth-child(4) {
+        background: #ffedd5; /* Light orange */
+      }
+
+      .kpi-card:nth-child(5) {
+        background: #fee2e2; /* Light red */
+      }
+
+      body.dark-mode .kpi-card:nth-child(1) {
+        background: #1e3a8a;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      body.dark-mode .kpi-card:nth-child(2) {
+        background: #5b21b6;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      body.dark-mode .kpi-card:nth-child(3) {
+        background: #166534;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      body.dark-mode .kpi-card:nth-child(4) {
+        background: #9a3412;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      body.dark-mode .kpi-card:nth-child(5) {
+        background: #7f1d1d;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .kpi-content {
+        flex: 1;
+      }
+
+      .kpi-icon {
+        font-size: 44px;
+        color: #1e293b;
+        margin-left: 15px;
+        align-self: center;
+      }
+
+      body.dark-mode .kpi-icon {
+        color: #f1f5f9;
+      }
+
+      .kpi-title {
+        font-size: 21px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 8px;
+      }
+
+      body.dark-mode .kpi-title {
+        color: #f1f5f9;
+      }
+
+      .kpi-number {
+        font-size: 27px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      body.dark-mode .kpi-number {
+        color: #f1f5f9;
+      }
+
+      /* Description Section */
+      .description-card {
+        background: var(--card-bg-light);
+        border-radius: var(--border-radius);
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+      }
+
+      body.dark-mode .description-card {
+        background: var(--card-bg-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .description-text {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #475569;
+        margin-bottom: 25px;
+      }
+
+      body.dark-mode .description-text {
+        color: #cbd5e1;
+      }
+
+      .highlights {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .highlight-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .highlight-icon {
+        color: var(--primary-light);
+      }
+
+      body.dark-mode .highlight-icon {
+        color: var(--primary-dark);
+      }
+
+      .months {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .month-chip {
+        background: rgba(44, 110, 200, 0.1);
+        color: var(--primary-light);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+      }
+
+      body.dark-mode .month-chip {
+        background: rgba(76, 141, 255, 0.2);
+        color: var(--primary-dark);
+      }
+
+      /* Gallery Section */
+      .gallery-section {
+        margin-bottom: 30px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery-item {
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        height: 200px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      body.dark-mode .gallery-item {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.03);
+      }
+
+      .gallery-img {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, #6366f1, #8b5cf6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      /* Amenities Section */
+      .amenities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .amenity-card {
+        background: var(--card-bg-light);
+        border-radius: var(--border-radius);
+        padding: 25px 20px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      body.dark-mode .amenity-card {
+        background: var(--card-bg-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .amenity-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      body.dark-mode .amenity-card:hover {
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .amenity-icon {
+        font-size: 28px;
+        margin-bottom: 15px;
+        color: var(--primary-light);
+      }
+
+      body.dark-mode .amenity-icon {
+        color: var(--primary-dark);
+      }
+
+      .amenity-name {
+        font-weight: 600;
+        font-size: 16px;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: var(--card-bg-light);
+        border-radius: var(--border-radius);
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+      }
+
+      body.dark-mode .cta-section {
+        background: var(--card-bg-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ============== UPDATED BUTTON STYLES FOR SIZE AND LOOK ============== */
+
+      .btn {
+        padding: 14px 30px; /* Size increased here (thode bade karo) */
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 17px; /* Size increased here */
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(to right, var(--primary-light), #3b82f6);
+        color: white;
+      }
+
+      body.dark-mode .btn-primary {
+        background: linear-gradient(to right, var(--primary-dark), #60a5fa);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--primary-light);
+        color: var(--primary-light);
+        padding: 12px 25px; /* Adjusting padding for outline buttons */
+        font-size: 16px; /* Adjusting font size for outline buttons */
+      }
+
+      body.dark-mode .btn-outline {
+        border: 2px solid var(--primary-dark);
+        color: var(--primary-dark);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      body.dark-mode .btn:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Updated styling for Cancel button */
+      .btn-cancel {
+        background: #e2e8f0; /* Light gray for a secondary, professional look */
+        color: #475569;
+        border: 1px solid #94a3b8;
+        box-shadow: none;
+      }
+
+      body.dark-mode .btn-cancel {
+        background: #334155;
+        color: #cbd5e1;
+        border: 1px solid #64748b;
+      }
+
+      .btn-cancel:hover {
+        background: #cbd5e1;
+        color: #1e293b;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      body.dark-mode .btn-cancel:hover {
+        background: #475569;
+        color: white;
+      }
+
+      /* Updated styling for Save button (Primary button look) */
+      .btn-save {
+        background: linear-gradient(
+          to right,
+          #2563eb,
+          #3b82f6
+        ); /* Gradient effect for better styling */
+        color: white;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); /* Prominent shadow */
+      }
+
+      body.dark-mode .btn-save {
+        background: linear-gradient(to right, #3b82f6, #60a5fa);
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-save:hover {
+        transform: translateY(-3px); /* More noticeable hover effect */
+        box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+      }
+
+      body.dark-mode .btn-save:hover {
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+      }
+      /* ===================================================================== */
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
         body.sidebar-collapsed .main-content {
-            margin-left: var(--sidebar-width-collapsed);
+          margin-left: var(--sidebar-width-collapsed);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .main-content {
+          margin-left: 0;
+          padding: 20px 15px;
         }
 
-
-
-        /* Banner Section */
         .banner-container {
-            position: relative;
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin-bottom: 30px;
-            height: 260px;
-            background-color: #f0f9ff;
-        }
-
-        body.dark-mode .banner-container {
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            background-color: #1e293b;
-        }
-
-        .banner-image {
-            width: 100%;
-            background: linear-gradient(120deg, #0ea5e9, #3b82f6, #6366f1);
-            background-size: 200% 200%;
-            animation: gradientShift 8s ease infinite;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .banner-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent 60%);
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-        }
-
-        .banner-content {
-            color: white;
-        }
-
-        .banner-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
+          height: 200px;
         }
 
         .destination-title {
-            font-size: 32px;
-            font-weight: 700;
-        }
-
-        .banner-badges {
-            display: flex;
-            gap: 10px;
-        }
-
-        .badge {
-            padding: 6px 15px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .badge-active {
-            background: linear-gradient(to right, #10b981, #34d399);
-            color: #065f46;
-        }
-
-        .badge-premium {
-            background: linear-gradient(to right, #f59e0b, #fbbf24);
-            color: #78350f;
+          font-size: 24px;
         }
 
         .banner-info {
-            display: flex;
-            gap: 25px;
-            font-size: 15px;
+          flex-direction: column;
+          gap: 10px;
         }
 
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* Overview Cards */
         .overview-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .overview-card {
-            background: var(--card-bg-light);
-            border-radius: var(--border-radius);
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .overview-card {
-            background: var(--card-bg-dark);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .overview-card:hover {
-            transform: scale(1.03);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        body.dark-mode .overview-card:hover {
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .card-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .icon-1 {
-            background: rgba(44, 110, 200, 0.1);
-            color: var(--primary-light);
-        }
-
-        body.dark-mode .icon-1 {
-            background: rgba(76, 141, 255, 0.2);
-            color: var(--primary-dark);
-        }
-
-        .icon-2 {
-            background: rgba(44, 89, 66, 0.1);
-            color: var(--accent-light);
-        }
-
-        body.dark-mode .icon-2 {
-            background: rgba(101, 214, 166, 0.2);
-            color: var(--accent-dark);
-        }
-
-        .icon-3 {
-            background: rgba(245, 158, 11, 0.1);
-            color: #f59e0b;
-        }
-
-        body.dark-mode .icon-3 {
-            background: rgba(251, 191, 36, 0.2);
-            color: #fbbf24;
-        }
-
-        .icon-4 {
-            background: rgba(139, 92, 246, 0.1);
-            color: #8b5cf6;
-        }
-
-        body.dark-mode .icon-4 {
-            background: rgba(139, 92, 246, 0.2);
-            color: #c4b5fd;
-        }
-
-        .card-value {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .card-label {
-            font-size: 15px;
-            color: #64748b;
-        }
-
-        body.dark-mode .card-label {
-            color: #94a3b8;
-        }
-
-        /* KPI Cards Section */
-        .kpi-cards {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 24px;
-            margin-bottom: 30px;
-        }
-
-        .kpi-card {
-            border-radius: 16px;
-            padding: 22px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            height: 180px;
-            display: flex;
-            align-items: center;
-        }
-
-        .kpi-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        body.dark-mode .kpi-card:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Individual KPI Card Colors */
-        .kpi-card:nth-child(1) {
-            background: #dbeafe; /* Light blue */
-        }
-
-        .kpi-card:nth-child(2) {
-            background: #e0e7ff; /* Light purple */
-        }
-
-        .kpi-card:nth-child(3) {
-            background: #dcfce7; /* Light green */
-        }
-
-        .kpi-card:nth-child(4) {
-            background: #ffedd5; /* Light orange */
-        }
-
-        .kpi-card:nth-child(5) {
-            background: #fee2e2; /* Light red */
-        }
-
-        body.dark-mode .kpi-card:nth-child(1) {
-            background: #1e3a8a;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        body.dark-mode .kpi-card:nth-child(2) {
-            background: #5b21b6;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        body.dark-mode .kpi-card:nth-child(3) {
-            background: #166534;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        body.dark-mode .kpi-card:nth-child(4) {
-            background: #9a3412;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        body.dark-mode .kpi-card:nth-child(5) {
-            background: #7f1d1d;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .kpi-content {
-            flex: 1;
-        }
-
-        .kpi-icon {
-            font-size: 44px;
-            color: #1e293b;
-            margin-left: 15px;
-            align-self: center;
-        }
-
-        body.dark-mode .kpi-icon {
-            color: #f1f5f9;
-        }
-
-        .kpi-title {
-            font-size: 21px;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 8px;
-        }
-
-        body.dark-mode .kpi-title {
-            color: #f1f5f9;
-        }
-
-        .kpi-number {
-            font-size: 27px;
-            font-weight: 700;
-            color: #1e293b;
-        }
-
-        body.dark-mode .kpi-number {
-            color: #f1f5f9;
-        }
-
-        /* Description Section */
-        .description-card {
-            background: var(--card-bg-light);
-            border-radius: var(--border-radius);
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 30px;
-        }
-
-        body.dark-mode .description-card {
-            background: var(--card-bg-dark);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .section-title {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .description-text {
-            font-size: 16px;
-            line-height: 1.7;
-            color: #475569;
-            margin-bottom: 25px;
-        }
-
-        body.dark-mode .description-text {
-            color: #cbd5e1;
-        }
-
-        .highlights {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .highlight-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .highlight-icon {
-            color: var(--primary-light);
-        }
-
-        body.dark-mode .highlight-icon {
-            color: var(--primary-dark);
-        }
-
-        .months {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .month-chip {
-            background: rgba(44, 110, 200, 0.1);
-            color: var(--primary-light);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-        }
-
-        body.dark-mode .month-chip {
-            background: rgba(76, 141, 255, 0.2);
-            color: var(--primary-dark);
-        }
-
-        /* Gallery Section */
-        .gallery-section {
-            margin-bottom: 30px;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         }
 
         .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+          grid-template-columns: 1fr;
         }
 
-        .gallery-item {
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            height: 200px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        body.dark-mode .gallery-item {
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .gallery-item:hover {
-            transform: scale(1.03);
-        }
-
-        .gallery-img {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, #6366f1, #8b5cf6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-        }
-
-        /* Amenities Section */
         .amenities-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         }
 
-        .amenity-card {
-            background: var(--card-bg-light);
-            border-radius: var(--border-radius);
-            padding: 25px 20px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .amenity-card {
-            background: var(--card-bg-dark);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .amenity-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        body.dark-mode .amenity-card:hover {
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .amenity-icon {
-            font-size: 28px;
-            margin-bottom: 15px;
-            color: var(--primary-light);
-        }
-
-        body.dark-mode .amenity-icon {
-            color: var(--primary-dark);
-        }
-
-        .amenity-name {
-            font-weight: 600;
-            font-size: 16px;
-        }
-
-        /* CTA Section */
         .cta-section {
-            background: var(--card-bg-light);
-            border-radius: var(--border-radius);
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            display: flex;
-            justify-content: flex-end;
-            gap: 15px;
-        }
-
-        body.dark-mode .cta-section {
-            background: var(--card-bg-dark);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+          flex-direction: column;
         }
 
         .btn {
-            padding: 12px 25px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
+          width: 100%;
         }
+      }
 
-        .btn-primary {
-            background: linear-gradient(to right, var(--primary-light), #3b82f6);
-            color: white;
-        }
+      /* Upgraded Card Container */
+      .main-card-container {
+        background: var(--card-bg-light);
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 25px;
+        margin-bottom: 30px;
+      }
 
-        body.dark-mode .btn-primary {
-            background: linear-gradient(to right, var(--primary-dark), #60a5fa);
-        }
+      body.dark-mode .main-card-container {
+        background: var(--card-bg-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
 
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary-light);
-            color: var(--primary-light);
-        }
+      /* Tabs Component */
+      .tabs-container {
+        margin-bottom: 25px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+      }
 
-        body.dark-mode .btn-outline {
-            border: 2px solid var(--primary-dark);
-            color: var(--primary-dark);
-        }
+      .tabs {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        padding-bottom: 15px;
+        min-width: 100%;
+      }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
+      body.dark-mode .tabs {
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      }
 
-        body.dark-mode .btn:hover {
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
+      .tab {
+        flex: 1;
+        text-align: center;
+        padding: 12px 10px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: transparent;
+        color: #64748b;
+        border: 2px solid #cbd5e1;
+        white-space: nowrap;
+      }
 
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            body.sidebar-collapsed .main-content {
-                margin-left: var(--sidebar-width-collapsed);
-            }
-        }
+      body.dark-mode .tab {
+        color: #94a3b8;
+        border: 2px solid #334155;
+      }
 
-        @media (max-width: 768px) {
-            .main-content {
-                margin-left: 0;
-                padding: 20px 15px;
-            }
-            
-            .banner-container {
-                height: 200px;
-            }
-            
-            .destination-title {
-                font-size: 24px;
-            }
-            
-            .banner-info {
-                flex-direction: column;
-                gap: 10px;
-            }
-            
-            .overview-cards {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            }
-            
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .amenities-grid {
-                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            }
-            
-            .cta-section {
-                flex-direction: column;
-            }
-            
-            .btn {
-                width: 100%;
-            }
-        }
+      .tab:hover {
+        background: rgba(0, 0, 0, 0.05);
+      }
 
-        /* Upgraded Card Container */
-        .main-card-container {
-            background: var(--card-bg-light);
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            padding: 25px;
-            margin-bottom: 30px;
-        }
-        
-        body.dark-mode .main-card-container {
-            background: var(--card-bg-dark);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        /* Tabs Component */
-        .tabs-container {
-            margin-bottom: 25px;
-            overflow-x: auto;
-            padding-bottom: 5px;
-        }
-        
-        .tabs {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
-            padding-bottom: 15px;
-            min-width: 100%;
-        }
-        
-        body.dark-mode .tabs {
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .tab {
-            flex: 1;
-            text-align: center;
-            padding: 12px 10px;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            background: transparent;
-            color: #64748b;
-            border: 2px solid #cbd5e1;
-            white-space: nowrap;
-        }
-        
-        body.dark-mode .tab {
-            color: #94a3b8;
-            border: 2px solid #334155;
-        }
-        
-        .tab:hover {
-            background: rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .tab:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .tab.active {
-            background: var(--primary-light);
-            color: white;
-            border: 2px solid var(--primary-light);
-        }
-        
-        body.dark-mode .tab.active {
-            background: var(--primary-dark);
-            border: 2px solid var(--primary-dark);
-        }
-        
-        /* Form and Preview Container */
+      body.dark-mode .tab:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .tab.active {
+        background: #2563eb;
+        color: white;
+        border: 2px solid #2563eb;
+      }
+
+      body.dark-mode .tab.active {
+        background: #2563eb;
+        border: 2px solid #2563eb;
+      }
+
+      /* Form and Preview Container */
+      .form-preview-container {
+        display: flex;
+        gap: 30px;
+      }
+
+      .form-section {
+        flex: 1;
+      }
+
+      .preview-section {
+        flex: 1;
+      }
+
+      /* Form Stack Container */
+      .form-stack-container {
+        flex: 1;
+      }
+
+      /* Form Styles */
+      .form-content {
+        display: none;
+      }
+
+      .form-content.active {
+        display: block;
+      }
+
+      /* Form container */
+      .form-container {
+        padding: 20px;
+      }
+
+      .form-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: var(--text-primary-light);
+      }
+
+      body.dark-mode .form-title {
+        color: var(--text-primary-dark);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #475569;
+      }
+
+      body.dark-mode .form-group label {
+        color: #cbd5e1;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 13px;
+        border: 1px solid #cbd5e1;
+        background: var(--card-bg-light);
+        color: var(--text-primary-light);
+        font-size: 17px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+      }
+
+      .form-input:hover,
+      .form-select:hover,
+      .form-textarea:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        transform: translateY(-1px);
+      }
+
+      body.dark-mode .form-input,
+      body.dark-mode .form-select,
+      body.dark-mode .form-textarea {
+        border: 1px solid #334155;
+        background: var(--card-bg-dark);
+        color: var(--text-primary-dark);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      body.dark-mode .form-input:hover,
+      body.dark-mode .form-select:hover,
+      body.dark-mode .form-textarea:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border: 1px solid #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+        transform: translateY(-3px);
+      }
+
+      body.dark-mode .form-input:focus,
+      body.dark-mode .form-select:focus,
+      body.dark-mode .form-textarea:focus {
+        border: 1px solid #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+      }
+
+      .form-textarea {
+        min-height: 120px;
+        resize: vertical;
+        border-radius: 13px;
+      }
+
+      .form-textarea::-webkit-resizer {
+        display: none;
+      }
+
+      .radio-group {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+      }
+
+      .radio-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        padding: 8px 15px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .radio-label:hover {
+        background: rgba(0, 0, 0, 0.03);
+        transform: translateY(-2px);
+      }
+
+      body.dark-mode .radio-label:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      .btn-next {
+        background: linear-gradient(to right, #2563eb, #4f46e5);
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 17px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+      }
+
+      body.dark-mode .btn-next {
+        background: linear-gradient(to right, #3b82f6, #6366f1);
+        box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+      }
+
+      .btn-next:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      }
+
+      body.dark-mode .btn-next:hover {
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+      }
+
+      /* Card Container */
+      .card-container {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .data-card-section {
+        flex: 1;
+        background: var(--card-bg-light);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+
+      body.dark-mode .data-card-section {
+        background: var(--card-bg-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .form-title {
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .form-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary-light), #3b82f6);
+        border-radius: 3px;
+      }
+
+      .form-group {
+        margin-bottom: 22px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #475569;
+        font-size: 17px;
+        transition: all 0.3s ease;
+      }
+
+      .form-group .form-input:focus + label,
+      .form-group .form-select:focus + label,
+      .form-group .form-textarea:focus + label {
+        font-weight: 600;
+        color: var(--primary-light);
+      }
+
+      body.dark-mode .form-group label {
+        color: #cbd5e1;
+      }
+
+      body.dark-mode .form-group .form-input:focus + label,
+      body.dark-mode .form-group .form-select:focus + label,
+      body.dark-mode .form-group .form-textarea:focus + label {
+        color: var(--primary-dark);
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 13px;
+        border: 1px solid #cbd5e1;
+        background: var(--card-bg-light);
+        color: var(--text-primary-light);
+        font-size: 17px;
+      }
+
+      body.dark-mode .form-group input,
+      body.dark-mode .form-group select,
+      body.dark-mode .form-group textarea {
+        border: 1px solid #334155;
+        background: var(--card-bg-dark);
+        color: var(--text-primary-dark);
+      }
+
+      .form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+        border-radius: 13px;
+      }
+
+      .form-group textarea::-webkit-resizer {
+        display: none;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 15px;
+        justify-content: flex-end;
+        margin-top: 30px;
+      }
+
+      .form-content {
+        display: none;
+      }
+
+      .form-content.active {
+        display: block;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .card-title {
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .three-dot-menu {
+        position: relative;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .three-dot-menu:hover {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 50%;
+      }
+
+      body.dark-mode .three-dot-menu:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--card-bg-light);
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        width: 150px;
+        z-index: 100;
+        display: none;
+      }
+
+      body.dark-mode .dropdown-menu {
+        background: var(--card-bg-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .three-dot-menu.active .dropdown-menu {
+        display: block;
+      }
+
+      .dropdown-item {
+        padding: 12px 20px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .dropdown-item:hover {
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-mode .dropdown-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      /* Preview Section */
+      .preview-card {
+        background: rgba(241, 245, 249, 0.7);
+        border-radius: 12px;
+        padding: 20px;
+        height: 100%;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-mode .preview-card {
+        background: rgba(30, 41, 59, 0.7);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .preview-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-mode .preview-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .preview-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-primary-light);
+      }
+
+      body.dark-mode .preview-title {
+        color: var(--text-primary-dark);
+      }
+
+      .three-dot-menu {
+        position: relative;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        transition: background 0.3s ease;
+      }
+
+      .three-dot-menu:hover {
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-mode .three-dot-menu:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--card-bg-light);
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        width: 180px;
+        z-index: 100;
+        display: none;
+        overflow: hidden;
+      }
+
+      body.dark-mode .dropdown-menu {
+        background: var(--card-bg-dark);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .three-dot-menu.active .dropdown-menu {
+        display: block;
+      }
+
+      .dropdown-item {
+        padding: 12px 20px;
+        cursor: pointer;
+        transition: background 0.2s;
+        font-size: 14px;
+      }
+
+      .dropdown-item:hover {
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-mode .dropdown-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      /* Dark mode styles for search and filter */
+      body.dark-mode .bg-gray-50 {
+        background-color: #1f2937;
+      }
+
+      body.dark-mode .bg-white {
+        background-color: #1f2937;
+      }
+
+      body.dark-mode .border-gray-200 {
+        border-color: #374151;
+      }
+
+      body.dark-mode .text-gray-500 {
+        color: #9ca3af;
+      }
+
+      body.dark-mode .text-gray-600 {
+        color: #94a3b8;
+      }
+
+      body.dark-mode .text-blue-800 {
+        color: #bfdbfe;
+      }
+
+      body.dark-mode .text-purple-800 {
+        color: #ddd6fe;
+      }
+
+      body.dark-mode .text-green-800 {
+        color: #d1fae5;
+      }
+
+      body.dark-mode .text-yellow-800 {
+        color: #fef3c7;
+      }
+
+      body.dark-mode .text-red-800 {
+        color: #fecaca;
+      }
+
+      /* Dark mode styles for preview card */
+      body.dark-mode .bg-blue-50 {
+        background-color: #1e3a8a;
+      }
+
+      body.dark-mode .bg-purple-50 {
+        background-color: #5b21b6;
+      }
+
+      body.dark-mode .bg-green-50 {
+        background-color: #065f46;
+      }
+
+      body.dark-mode .bg-yellow-50 {
+        background-color: #92400e;
+      }
+
+      body.dark-mode .bg-red-50 {
+        background-color: #7f1d1d;
+      }
+
+      /* Dark mode styles for form cards */
+      body.dark-mode .form-card {
+        background-color: #1f2937;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .scrollable-preview {
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+
+      .scrollable-preview::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .scrollable-preview::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+      }
+
+      body.dark-mode .scrollable-preview::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .scrollable-preview::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 10px;
+      }
+
+      body.dark-mode .scrollable-preview::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+
+      /* Detail Card in Preview */
+      .detail-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-mode .detail-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .detail-label {
+        font-weight: 500;
+        color: #64748b;
+        flex: 1;
+      }
+
+      body.dark-mode .detail-label {
+        color: #94a3b8;
+      }
+
+      .detail-value {
+        font-weight: 600;
+        flex: 2;
+        text-align: right;
+        word-break: break-word;
+      }
+
+      /* Detail Card */
+      .detail-card {
+        background: rgba(241, 245, 249, 0.7);
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 20px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-mode .detail-card {
+        background: rgba(30, 41, 59, 0.7);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .detail-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      body.dark-mode .detail-card-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .detail-card-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary-light);
+      }
+
+      body.dark-mode .detail-card-title {
+        color: var(--text-primary-dark);
+      }
+
+      .scrollable-detail-card {
+        max-height: 300px;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+
+      .scrollable-detail-card::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .scrollable-detail-card::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+      }
+
+      body.dark-mode .scrollable-detail-card::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .scrollable-detail-card::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 10px;
+      }
+
+      body.dark-mode .scrollable-detail-card::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+
+      /* Sub Detail Card */
+      .sub-detail-card {
+        background: var(--card-bg-light);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+      }
+
+      body.dark-mode .sub-detail-card {
+        background: #1e293b;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        border: 1px solid #334155;
+      }
+
+      .sub-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .sub-card-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .sub-card-actions {
+        display: flex;
+        gap: 5px;
+      }
+
+      .sub-card-description {
+        font-size: 14px;
+        color: #64748b;
+        margin: 0 0 10px 0;
+        line-height: 1.4;
+      }
+
+      body.dark-mode .sub-card-description {
+        color: #94a3b8;
+      }
+
+      .sub-card-features {
+        display: flex;
+        gap: 10px;
+      }
+
+      .feature {
+        background: rgba(44, 110, 200, 0.1);
+        color: var(--primary-light);
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      body.dark-mode .feature {
+        background: rgba(76, 141, 255, 0.2);
+        color: var(--primary-dark);
+      }
+
+      @media (max-width: 992px) {
         .form-preview-container {
-            display: flex;
-            gap: 30px;
+          flex-direction: column;
         }
-        
-        .form-section {
-            flex: 1;
+        .preview-section,
+        .form-stack-container {
+          width: 100%;
         }
-        
-        .preview-section {
-            flex: 1;
+      }
+
+      @media (max-width: 768px) {
+        .tabs {
+          padding: 0 10px;
         }
-        
-        /* Form Styles */
-        .form-content {
-            display: none;
+        .tab {
+          padding: 8px 15px;
+          font-size: 14px;
         }
-        
-        .form-content.active {
-            display: block;
+        /* Two-column form becomes single column on smaller screens */
+        .form-section-container {
+          grid-template-columns: 1fr;
         }
-        
-        .form-title {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 25px;
-            color: var(--text-primary-light);
+      }
+
+      @media (max-width: 480px) {
+        .banner-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
         }
-        
-        body.dark-mode .form-title {
-            color: var(--text-primary-dark);
+        .banner-badges {
+          align-self: flex-end;
         }
-        
-        .form-group {
-            margin-bottom: 20px;
+        .overview-cards {
+          grid-template-columns: 1fr;
         }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: #475569;
-        }
-        
-        body.dark-mode .form-group label {
-            color: #cbd5e1;
-        }
-        
-        .form-input,
-        .form-select,
-        .form-textarea {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 13px;
-            border: 1px solid #cbd5e1;
-            background: var(--card-bg-light);
-            color: var(--text-primary-light);
-            font-size: 17px;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
-        }
-        
-        .form-input:hover,
-        .form-select:hover,
-        .form-textarea:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-            transform: translateY(-1px);
-        }
-        
-        body.dark-mode .form-input,
-        body.dark-mode .form-select,
-        body.dark-mode .form-textarea {
-            border: 1px solid #334155;
-            background: var(--card-bg-dark);
-            color: var(--text-primary-dark);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-        
-        body.dark-mode .form-input:hover,
-        body.dark-mode .form-select:hover,
-        body.dark-mode .form-textarea:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-        }
-        
-        .form-input:focus,
-        .form-select:focus,
-        .form-textarea:focus {
-            outline: none;
-            border: 1px solid #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
-            transform: translateY(-3px);
-        }
-        
-        body.dark-mode .form-input:focus,
-        body.dark-mode .form-select:focus,
-        body.dark-mode .form-textarea:focus {
-            border: 1px solid #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
-        }
-        
-        .form-textarea {
-            min-height: 120px;
-            resize: vertical;
-            border-radius: 13px;
-        }
-        
-        .form-textarea::-webkit-resizer {
-            display: none;
-        }
-        
-        .radio-group {
-            display: flex;
-            gap: 25px;
-            align-items: center;
-        }
-        
-        .radio-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            padding: 8px 15px;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-        
-        .radio-label:hover {
-            background: rgba(0, 0, 0, 0.03);
-            transform: translateY(-2px);
-        }
-        
-        body.dark-mode .radio-label:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
         .form-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 15px;
-            margin-top: 30px;
-        }
-        
-        .btn-next {
-            background: linear-gradient(to right, #2563eb, #4f46e5);
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 17px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
-        }
-        
-        body.dark-mode .btn-next {
-            background: linear-gradient(to right, #3b82f6, #6366f1);
-            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
-        }
-        
-        .btn-next:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
-        }
-        
-        body.dark-mode .btn-next:hover {
-            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
-        }
-        
-        /* Card Container */
-        .card-container {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .form-section {
-            flex: 1;
-            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
-            border-radius: 20px;
-            padding: 45px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .form-section:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        body.dark-mode .form-section {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-        }
-        
-        body.dark-mode .form-section:hover {
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
-        }
-        
-        .data-card-section {
-            flex: 1;
-            background: var(--card-bg-light);
-            border-radius: var(--border-radius);
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            position: relative;
-        }
-        
-        body.dark-mode .data-card-section {
-            background: var(--card-bg-dark);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .form-title {
-            font-size: 23px;
-            font-weight: 700;
-            margin-bottom: 25px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-        
-        .form-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(to right, var(--primary-light), #3b82f6);
-            border-radius: 3px;
-        }
-        
-        .form-group {
-            margin-bottom: 22px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: #475569;
-            font-size: 17px;
-            transition: all 0.3s ease;
-        }
-        
-        .form-group .form-input:focus + label,
-        .form-group .form-select:focus + label,
-        .form-group .form-textarea:focus + label {
-            font-weight: 600;
-            color: var(--primary-light);
-        }
-        
-        body.dark-mode .form-group label {
-            color: #cbd5e1;
-        }
-        
-        body.dark-mode .form-group .form-input:focus + label,
-        body.dark-mode .form-group .form-select:focus + label,
-        body.dark-mode .form-group .form-textarea:focus + label {
-            color: var(--primary-dark);
-        }
-        
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 13px;
-            border: 1px solid #cbd5e1;
-            background: var(--card-bg-light);
-            color: var(--text-primary-light);
-            font-size: 17px;
-        }
-        
-        body.dark-mode .form-group input,
-        body.dark-mode .form-group select,
-        body.dark-mode .form-group textarea {
-            border: 1px solid #334155;
-            background: var(--card-bg-dark);
-            color: var(--text-primary-dark);
-        }
-        
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-            border-radius: 13px;
-        }
-        
-        .form-group textarea::-webkit-resizer {
-            display: none;
-        }
-        
-        .form-actions {
-            display: flex;
-            gap: 15px;
-            justify-content: flex-end;
-            margin-top: 30px;
-        }
-        
-        .form-content {
-            display: none;
-        }
-        
-        .form-content.active {
-            display: block;
-        }
-        
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        
-        .card-title {
-            font-size: 20px;
-            font-weight: 700;
-        }
-        
-        .three-dot-menu {
-            position: relative;
-            cursor: pointer;
-            padding: 5px;
-        }
-        
-        .three-dot-menu:hover {
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 50%;
-        }
-        
-        body.dark-mode .three-dot-menu:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .dropdown-menu {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            background: var(--card-bg-light);
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            width: 150px;
-            z-index: 100;
-            display: none;
-        }
-        
-        body.dark-mode .dropdown-menu {
-            background: var(--card-bg-dark);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-        
-        .three-dot-menu.active .dropdown-menu {
-            display: block;
-        }
-        
-        .dropdown-item {
-            padding: 12px 20px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .dropdown-item:hover {
-            background: rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .dropdown-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        /* Preview Section */
-        .preview-card {
-            background: rgba(241, 245, 249, 0.7);
-            border-radius: 12px;
-            padding: 20px;
-            height: 100%;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .preview-card {
-            background: rgba(30, 41, 59, 0.7);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-        }
-        
-        .preview-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .preview-header {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .preview-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-primary-light);
-        }
-        
-        body.dark-mode .preview-title {
-            color: var(--text-primary-dark);
-        }
-        
-        .three-dot-menu {
-            position: relative;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 50%;
-            transition: background 0.3s ease;
-        }
-        
-        .three-dot-menu:hover {
-            background: rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .three-dot-menu:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .dropdown-menu {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            background: var(--card-bg-light);
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            width: 180px;
-            z-index: 100;
-            display: none;
-            overflow: hidden;
-        }
-        
-        body.dark-mode .dropdown-menu {
-            background: var(--card-bg-dark);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-        
-        .three-dot-menu.active .dropdown-menu {
-            display: block;
-        }
-        
-        .dropdown-item {
-            padding: 12px 20px;
-            cursor: pointer;
-            transition: background 0.2s;
-            font-size: 14px;
-        }
-        
-        .dropdown-item:hover {
-            background: rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .dropdown-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .scrollable-preview {
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 10px;
-        }
-        
-        .scrollable-preview::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        .scrollable-preview::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 10px;
-        }
-        
-        body.dark-mode .scrollable-preview::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .scrollable-preview::-webkit-scrollbar-thumb {
-            background: var(--primary-light);
-            border-radius: 10px;
-        }
-        
-        body.dark-mode .scrollable-preview::-webkit-scrollbar-thumb {
-            background: var(--primary-dark);
-        }
-        
-        .preview-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .preview-item {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .preview-label {
-            font-weight: 500;
-            color: #64748b;
-            flex: 1;
-        }
-        
-        body.dark-mode .preview-label {
-            color: #94a3b8;
-        }
-        
-        .preview-value {
-            font-weight: 600;
-            flex: 2;
-            text-align: right;
-            word-break: break-word;
-        }
-        
-        /* Detail Card */
-        .detail-card {
-            background: rgba(241, 245, 249, 0.7);
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 20px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .detail-card {
-            background: rgba(30, 41, 59, 0.7);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-        }
-        
-        .detail-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .detail-card-header {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .detail-card-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-primary-light);
-        }
-        
-        body.dark-mode .detail-card-title {
-            color: var(--text-primary-dark);
-        }
-        
-        .scrollable-detail-card {
-            max-height: 300px;
-            overflow-y: auto;
-            padding-right: 10px;
-        }
-        
-        .scrollable-detail-card::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        .scrollable-detail-card::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 10px;
-        }
-        
-        body.dark-mode .scrollable-detail-card::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .scrollable-detail-card::-webkit-scrollbar-thumb {
-            background: var(--primary-light);
-            border-radius: 10px;
-        }
-        
-        body.dark-mode .scrollable-detail-card::-webkit-scrollbar-thumb {
-            background: var(--primary-dark);
-        }
-        
-        .detail-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .detail-item {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .detail-label {
-            font-weight: 500;
-            color: #64748b;
-            flex: 1;
-        }
-        
-        body.dark-mode .detail-label {
-            color: #94a3b8;
-        }
-        
-        .detail-value {
-            font-weight: 600;
-            flex: 2;
-            text-align: right;
-            word-break: break-word;
-        }
-        
-        /* Detail Card */
-        .detail-card {
-            background: rgba(241, 245, 249, 0.7);
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 20px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .detail-card {
-            background: rgba(30, 41, 59, 0.7);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-        }
-        
-        .detail-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        body.dark-mode .detail-card-header {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .detail-card-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-primary-light);
-        }
-        
-        body.dark-mode .detail-card-title {
-            color: var(--text-primary-dark);
-        }
-        
-        .scrollable-detail-card {
-            max-height: 300px;
-            overflow-y: auto;
-            padding-right: 10px;
-        }
-        
-        .scrollable-detail-card::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        .scrollable-detail-card::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 10px;
-        }
-        
-        body.dark-mode .scrollable-detail-card::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        
-        .scrollable-detail-card::-webkit-scrollbar-thumb {
-            background: var(--primary-light);
-            border-radius: 10px;
-        }
-        
-        body.dark-mode .scrollable-detail-card::-webkit-scrollbar-thumb {
-            background: var(--primary-dark);
-        }
-        
-        /* Sub-cards Grid */
-        .sub-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-        
-        @media (max-width: 768px) {
-            .sub-cards-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        /* Sub-card */
-        .sub-card {
-            background: var(--card-bg-light);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        body.dark-mode .sub-card {
-            background: var(--card-bg-dark);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-        }
-        
-        .sub-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-        
-        body.dark-mode .sub-card:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-        
-        .sub-card-image {
-            height: 120px;
-            background: linear-gradient(45deg, #6366f1, #8b5cf6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .image-placeholder {
-            color: white;
-            font-weight: bold;
-            font-size: 16px;
-        }
-        
-        .sub-card-content {
-            padding: 15px;
-        }
-        
-        .sub-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        
-        .sub-card-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-primary-light);
-            margin: 0;
-        }
-        
-        body.dark-mode .sub-card-title {
-            color: var(--text-primary-dark);
-        }
-        
-        .price-tag {
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-        
-        .sub-card-description {
-            font-size: 14px;
-            color: #64748b;
-            margin: 0 0 10px 0;
-            line-height: 1.4;
-        }
-        
-        body.dark-mode .sub-card-description {
-            color: #94a3b8;
-        }
-        
-        .sub-card-features {
-            display: flex;
-            gap: 10px;
-        }
-        
-        .feature {
-            background: rgba(44, 110, 200, 0.1);
-            color: var(--primary-light);
-            padding: 3px 8px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-        
-        body.dark-mode .feature {
-            background: rgba(76, 141, 255, 0.2);
-            color: var(--primary-dark);
-        }
-        
-        @media (max-width: 992px) {
-            .form-preview-container {
-                flex-direction: column;
-            }
-            
-            .form-section,
-            .preview-section {
-                width: 100%;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .tabs {
-                padding: 0 10px;
-            }
-            
-            .tab {
-                padding: 8px 15px;
-                font-size: 14px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .banner-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
-            }
-            
-            .banner-badges {
-                align-self: flex-end;
-            }
-            
-            .overview-cards {
-                grid-template-columns: 1fr;
-            }
-            
-            .form-actions {
-                flex-direction: column;
-            }
-            
-            .btn {
-                width: 100%;
-            }
-        }
+          flex-direction: column;
+        }
+        /* Removing width: 100% from .btn to keep its original styling (already handled by the updated .btn block) */
+      }
+      /* Search and Filter Styles */
+      .flex {
+        display: flex;
+      }
+      .justify-between {
+        justify-content: space-between;
+      }
+      .items-center {
+        align-items: center;
+      }
+      .mb-4 {
+        margin-bottom: 1rem;
+      }
+      .p-3 {
+        padding: 0.75rem;
+      }
+      .bg-gray-50 {
+        background-color: #f9fafb;
+      }
+      .rounded-lg {
+        border-radius: 0.5rem;
+      }
+      .relative {
+        position: relative;
+      }
+      .w-2\/3 {
+        width: 66.666667%;
+      }
+      .border {
+        border-width: 1px;
+      }
+      .border-gray-300 {
+        border-color: #d1d5db;
+      }
+      .rounded-xl {
+        border-radius: 0.75rem;
+      }
+      .py-3 {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+      }
+      .px-4 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .pr-10 {
+        padding-right: 2.5rem;
+      }
+      .text-gray-900 {
+        color: #111827;
+      }
+      .focus\:outline-none:focus {
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+      }
+      .focus\:ring-2:focus {
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-color: rgba(59, 130, 246, 0.5);
+        --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0
+            var(--tw-ring-offset-width) var(--tw-ring-offset-color),
+          var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width))
+            var(--tw-ring-color);
+        box-shadow: var(--tw-ring-offset-shadow);
+      }
+      .focus\:ring-blue-500:focus {
+        --tw-ring-color: #3b82f6;
+      }
+      .focus\:border-transparent:focus {
+        border-color: transparent;
+      }
+      .pl-10 {
+        padding-left: 2.5rem;
+      }
+      .text-gray-400 {
+        color: #9ca3af;
+      }
+      .pointer-events-none {
+        pointer-events: none;
+      }
+      .absolute {
+        position: absolute;
+      }
+      .inset-y-0 {
+        top: 0;
+        bottom: 0;
+      }
+      .left-0 {
+        left: 0;
+      }
+      .ml-3 {
+        margin-left: 0.75rem;
+      }
+      .w-1\/3 {
+        width: 33.333333%;
+      }
+      .bg-white {
+        background-color: #fff;
+      }
+      .border-gray-200 {
+        border-color: #e5e7eb;
+      }
+      .font-bold {
+        font-weight: 700;
+      }
+      .text-lg {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+      }
+      .text-gray-500 {
+        color: #6b7280;
+      }
+      .text-sm {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+      .text-right {
+        text-align: right;
+      }
+      .inline-block {
+        display: inline-block;
+      }
+      .bg-green-100 {
+        background-color: #dcfce7;
+      }
+      .text-green-800 {
+        color: #166534;
+      }
+      .text-xs {
+        font-size: 0.75rem;
+        line-height: 1rem;
+      }
+      .px-2 {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+      .py-1 {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+      }
+      .rounded-full {
+        border-radius: 9999px;
+      }
+      .mt-1 {
+        margin-top: 0.25rem;
+      }
+      .flex {
+        display: flex;
+      }
+      .-space-x-2 > :not([hidden]) ~ :not([hidden]) {
+        --tw-space-x-reverse: 0;
+        margin-right: calc(-0.5rem * var(--tw-space-x-reverse));
+        margin-left: calc(-0.5rem * calc(1 - var(--tw-space-x-reverse)));
+      }
+      .space-x-2 > :not([hidden]) ~ :not([hidden]) {
+        --tw-space-x-reverse: 0;
+        margin-right: calc(0.5rem * var(--tw-space-x-reverse));
+        margin-left: calc(0.5rem * calc(1 - var(--tw-space-x-reverse)));
+      }
+      .w-6 {
+        width: 1.5rem;
+      }
+      .h-6 {
+        height: 1.5rem;
+      }
+      .rounded-full {
+        border-radius: 9999px;
+      }
+      .bg-blue-500 {
+        background-color: #3b82f6;
+      }
+      .items-center {
+        align-items: center;
+      }
+      .justify-center {
+        justify-content: center;
+      }
+      .text-white {
+        color: #fff;
+      }
+      .text-xs {
+        font-size: 0.75rem;
+        line-height: 1rem;
+      }
+      .bg-yellow-500 {
+        background-color: #f59e0b;
+      }
+      .bg-red-500 {
+        background-color: #ef4444;
+      }
+      .ml-1 {
+        margin-left: 0.25rem;
+      }
+      .text-blue-500 {
+        color: #3b82f6;
+      }
+      .font-semibold {
+        font-weight: 600;
+      }
+      .text-sm {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+      .text-gray-700 {
+        color: #374151;
+      }
+      .border-l-4 {
+        border-left-width: 4px;
+      }
+      .pl-4 {
+        padding-left: 1rem;
+      }
+      .py-4 {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+      .mb-4 {
+        margin-bottom: 1rem;
+      }
+      .grid {
+        display: grid;
+      }
+      .grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .md\:grid-cols-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .gap-3 {
+        gap: 0.75rem;
+      }
+      .my-4 {
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .p-3 {
+        padding: 0.75rem;
+      }
+      .bg-blue-50 {
+        background-color: #eff6ff;
+      }
+      .text-blue-800 {
+        color: #1d4ed8;
+      }
+      .bg-purple-50 {
+        background-color: #ede9fe;
+      }
+      .text-purple-800 {
+        color: #5b21b6;
+      }
+      .bg-green-50 {
+        background-color: #dcfce7;
+      }
+      .text-green-800 {
+        color: #166534;
+      }
+      .bg-yellow-50 {
+        background-color: #fffbeb;
+      }
+      .text-yellow-800 {
+        color: #92400e;
+      }
+      .bg-red-50 {
+        background-color: #fee2e2;
+      }
+      .text-red-800 {
+        color: #991b1b;
+      }
+      .mt-2 {
+        margin-top: 0.5rem;
+      }
+      .border-l-4:hover {
+        border-color: #f59e0b;
+      }
+      .shadow-sm {
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+      .rounded-xl {
+        border-radius: 0.75rem;
+      }
+      .border-gray-200 {
+        border-color: #e5e7eb;
+      }
+      .md\:grid-cols-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .hover\:scale-105:hover {
+        transform: scale(1.05);
+      }
+      .hover\:shadow-lg:hover {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      .cursor-pointer {
+        cursor: pointer;
+      }
+      .md\:w-1\/2 {
+        width: 50%;
+      }
+      .text-3xl {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+      }
+      .text-blue-700 {
+        color: #1d4ed8;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .mx-auto {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .mb-4 {
+        margin-bottom: 1rem;
+      }
+      .text-gray-600 {
+        color: #4b5563;
+      }
+      .mt-2 {
+        margin-top: 0.5rem;
+      }
+      .text-sm {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+      }
+      .text-red-500 {
+        color: #ef4444;
+      }
+      .rounded-2xl {
+        border-radius: 1rem;
+      }
+      .shadow-md {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      }
+      .bg-gray-50 {
+        background-color: #f9fafb;
+      }
+      .p-4 {
+        padding: 1rem;
+      }
+      .transition-all {
+        transition-property: all;
+      }
+      .duration-300 {
+        transition-duration: 300ms;
+      }
+      .hover\:shadow-xl:hover {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      .hover\:border-blue-500:hover {
+        border-color: #3b82f6;
+      }
+      .p-6 {
+        padding: 1.5rem;
+      }
+      .mb-6 {
+        margin-bottom: 1.5rem;
+      }
+      .shadow-sm {
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+      .rounded-xl {
+        border-radius: 0.75rem;
+      }
+      .bg-white {
+        background-color: #fff;
+      }
+      .p-6 {
+        padding: 1.5rem;
+      }
+      .mb-6 {
+        margin-bottom: 1.5rem;
+      }
+      .p-6 {
+        padding: 1.5rem;
+      }
+      .transition-all {
+        transition-property: all;
+      }
+      .duration-300 {
+        transition-duration: 300ms;
+      }
+      .z-10 {
+        z-index: 10;
+      }
+      .scale-105 {
+        transform: scale(1.05);
+      } /* KPI Cards Responsive */
+      @media (max-width: 1200px) {
+        .kpi-cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .kpi-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .md\:grid-cols-5 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 480px) {
+        .kpi-cards {
+          grid-template-columns: 1fr;
+        }
+        .grid-cols-2,
+        .md\:grid-cols-5 {
+          grid-template-columns: 1fr;
+        }
+      }
 
-        /* KPI Cards Responsive */
-        @media (max-width: 1200px) {
-            .kpi-cards {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+      /* ==================== NEW DYNAMIC CARD STYLES ==================== */
+      .card-list-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
 
-        @media (max-width: 768px) {
-            .kpi-cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+      .data-preview-card {
+        display: flex;
+        gap: 20px;
+        background: var(--card-bg-light);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid #f1f5f9;
+      }
 
-        @media (max-width: 480px) {
-            .kpi-cards {
-                grid-template-columns: 1fr;
-            }
+      body.dark-mode .data-preview-card {
+        background: var(--card-bg-dark);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 1px solid #334155;
+      }
+
+      .data-preview-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      body.dark-mode .data-preview-card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Left Section: Image/Icon */
+      .card-left-section {
+        width: 100px;
+        min-width: 100px;
+        height: 100px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #e0f2fe; /* light blue placeholder */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: var(--primary-light);
+      }
+
+      body.dark-mode .card-left-section {
+        background: #1e3a8a;
+        color: var(--primary-dark);
+      }
+
+      .card-left-section img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Right Section: Content */
+      .card-right-content {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .card-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 5px;
+      }
+
+      .card-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary-light);
+      }
+
+      body.dark-mode .card-title {
+        color: var(--text-primary-dark);
+      }
+
+      .card-subtitle {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 8px;
+      }
+
+      body.dark-mode .card-subtitle {
+        color: #94a3b8;
+      }
+
+      .card-status-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        background-color: #dcfce7; /* Green 100 */
+        color: #166534; /* Green 800 */
+      }
+
+      body.dark-mode .card-status-badge {
+        background-color: #065f46;
+        color: #a7f3d0;
+      }
+
+      .card-details-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .card-rating-location {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 14px;
+      }
+
+      .rating-stars {
+        color: #f59e0b; /* Amber 500 */
+      }
+
+      .rating-number {
+        font-weight: 600;
+        margin-left: 5px;
+      }
+
+      .card-location {
+        color: #475569;
+      }
+
+      body.dark-mode .card-location {
+        color: #cbd5e1;
+      }
+
+      .card-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-view-details {
+        padding: 10px 18px;
+        background: #3b82f6;
+        color: white;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background 0.2s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-view-details:hover {
+        background: #2563eb;
+      }
+
+      .btn-icon {
+        width: 35px;
+        height: 35px;
+        background: #e2e8f0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s;
+        color: #475569;
+      }
+
+      body.dark-mode .btn-icon {
+        background: #334155;
+        color: #cbd5e1;
+      }
+
+      .btn-icon:hover {
+        background: #cbd5e1;
+      }
+
+      body.dark-mode .btn-icon:hover {
+        background: #475569;
+      }
+
+      .card-stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 15px;
+        border-top: 1px solid #f1f5f9;
+      }
+
+      body.dark-mode .card-stats-row {
+        border-top: 1px solid #334155;
+      }
+
+      .stat-chip {
+        padding: 5px 10px;
+        background: #eff6ff; /* Blue 50 */
+        color: #1d4ed8; /* Blue 700 */
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      body.dark-mode .stat-chip {
+        background: #1e3a8a;
+        color: #bfdbfe;
+      }
+
+      /* Responsive adjustments for the card */
+      @media (max-width: 600px) {
+        .data-preview-card {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
         }
+        .card-left-section {
+          width: 100%;
+          height: 150px;
+          font-size: 60px;
+          border-radius: 12px;
+        }
+        .card-right-content {
+          align-items: center;
+          text-align: center;
+          width: 100%;
+        }
+        .card-header-row {
+          flex-direction: column;
+          gap: 5px;
+        }
+        .card-details-row {
+          flex-direction: column;
+          gap: 15px;
+        }
+        .card-actions {
+          width: 100%;
+          justify-content: center;
+        }
+        .btn-view-details {
+          flex-grow: 1;
+        }
+      }
+      /* ==================== END NEW DYNAMIC CARD STYLES ==================== */
     </style>
-</head>
-<body class="light-mode">
+  </head>
+  <body class="light-mode">
     <div class="main-content">
-        
-        <!-- Banner Section -->
-        <div class="banner-container">
-            <div class="banner-image">
-                <img src="banner1.png" alt="Destination Banner" 
-     style="width:100%; height:100%; object-fit:contain; border-radius:12px;" />
+      <div class="banner-container">
+        <div class="banner-image">
+          <img
+            src="public/banner1.png"
+            alt="Destination Banner"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+              border-radius: 12px;
+            "
+          />
+        </div>
+        <div class="banner-overlay">
+          <div class="banner-content">
+            <div class="banner-header">
+              <h1 class="destination-title">TPlanzo-Destination</h1>
+              <div class="banner-badges">
+                <div class="badge badge-active">Active</div>
+                <div class="badge badge-premium">Premium Destination</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-            </div>
-            <div class="banner-overlay">
-                <div class="banner-content">
-                    <div class="banner-header">
-                        <h1 class="destination-title">TPlanzo-Destination</h1>
-                        <div class="banner-badges">
-                            <div class="badge badge-active">Active</div>
-                            <div class="badge badge-premium">Premium Destination</div>
-                        </div>
-                    </div>
-                    <!-- <div class="banner-info">
-                        <div class="info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Country: Maldives</span>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-star"></i>
-                            <span>Rating: ⭐ 4.9</span>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-sync-alt"></i>
-                            <span>Updated: 2 days ago</span>
-                        </div>
-                    </div> -->
-                </div>
-            </div>
+      <div class="kpi-cards">
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <div class="kpi-title">Destination</div>
+            <div class="kpi-number">12</div>
+          </div>
+          <div class="kpi-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
         </div>
-        
-        <!-- KPI Cards Section -->
-        <div class="kpi-cards">
-            <div class="kpi-card">
-                <div class="kpi-content">
-                    <div class="kpi-title">Destination</div>
-                    <div class="kpi-number">12</div>
-                </div>
-                <div class="kpi-icon">
-                    <i class="fas fa-map-marker-alt"></i>
-                </div>
-            </div>
-            
-            <div class="kpi-card">
-                <div class="kpi-content">
-                    <div class="kpi-title">Sub Destination</div>
-                    <div class="kpi-number">28</div>
-                </div>
-                <div class="kpi-icon">
-                    <i class="fas fa-map-pin"></i>
-                </div>
-            </div>
-            
-            <div class="kpi-card">
-                <div class="kpi-content">
-                    <div class="kpi-title">Sightseeing</div>
-                    <div class="kpi-number">45</div>
-                </div>
-                <div class="kpi-icon">
-                    <i class="fas fa-binoculars"></i>
-                </div>
-            </div>
-            
-            <div class="kpi-card">
-                <div class="kpi-content">
-                    <div class="kpi-title">Pick Up Point</div>
-                    <div class="kpi-number">17</div>
-                </div>
-                <div class="kpi-icon">
-                    <i class="fas fa-car"></i>
-                </div>
-            </div>
-            
-            <div class="kpi-card">
-                <div class="kpi-content">
-                    <div class="kpi-title">Drop Point</div>
-                    <div class="kpi-number">9</div>
-                </div>
-                <div class="kpi-icon">
-                    <i class="fas fa-flag-checkered"></i>
-                </div>
-            </div>
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <div class="kpi-title">Sub Destination</div>
+            <div class="kpi-number">28</div>
+          </div>
+          <div class="kpi-icon">
+            <i class="fas fa-map-pin"></i>
+          </div>
         </div>
-        
-        <!-- Upgraded Card Container -->
-        <div class="main-card-container">
-            <!-- Tabs -->
-            <div class="tabs-container">
-                <div class="tabs" id="formTabs">
-                    <div class="tab active" data-tab="destination">Destination</div>
-                    <div class="tab" data-tab="sub-destination">Sub Destination</div>
-                    <div class="tab" data-tab="sightseeing">Sightseeing</div>
-                    <div class="tab" data-tab="pick-up">Pick Up Point</div>
-                    <div class="tab" data-tab="drop-point">Drop Point</div>
-                </div>
-            </div>
-            
-            <!-- Two Column Layout -->
-            <div class="form-preview-container">
-                <!-- Left Form Section -->
-                <div class="form-section">
-                    <!-- Destination Form -->
-                    <div class="form-content active" id="destination-form">
-                        <h3 class="form-title">Destination Details</h3>
-                        <div class="form-group">
-                            <label for="dest-name">Destination Name</label>
-                            <input type="text" id="dest-name" placeholder="Enter destination name" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="dest-location">Location</label>
-                            <input type="text" id="dest-location" placeholder="Enter location" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="dest-country">Country</label>
-                            <input type="text" id="dest-country" placeholder="Enter country" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="dest-description">Description</label>
-                            <textarea id="dest-description" placeholder="Enter description" class="form-textarea"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="dest-highlights">Highlights</label>
-                            <input type="text" id="dest-highlights" placeholder="Enter highlights separated by commas" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="dest-rating">Rating</label>
-                            <select id="dest-rating" class="form-select">
-                                <option value="5">5 Stars</option>
-                                <option value="4">4 Stars</option>
-                                <option value="3">3 Stars</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Status</label>
-                            <div class="radio-group">
-                                <label class="radio-label">
-                                    <input type="radio" name="dest-status" value="active" checked> Active
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="dest-status" value="inactive"> Inactive
-                                </label>
-                            </div>
-                        </div>
-                        <div class="form-actions">
-                            <button class="btn btn-next" id="nextButton">NEXT</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Sub Destination Form -->
-                    <div class="form-content" id="sub-destination-form">
-                        <h3 class="form-title">Sub Destination Details</h3>
-                        <div class="form-group">
-                            <label for="sub-name">Sub Destination Name</label>
-                            <input type="text" id="sub-name" placeholder="Enter sub destination name" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="sub-location">Location</label>
-                            <input type="text" id="sub-location" placeholder="Enter location" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="sub-description">Description</label>
-                            <textarea id="sub-description" placeholder="Enter description" class="form-textarea"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="sub-distance">Distance from Main Destination (km)</label>
-                            <input type="number" id="sub-distance" placeholder="Enter distance" class="form-input">
-                        </div>
-                        <div class="form-actions">
-                            <button class="btn btn-outline" id="prevButton1">PREVIOUS</button>
-                            <button class="btn btn-next" id="nextButton1">NEXT</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Sightseeing Form -->
-                    <div class="form-content" id="sightseeing-form">
-                        <h3 class="form-title">Sightseeing Details</h3>
-                        <div class="form-group">
-                            <label for="sight-name">Sightseeing Name</label>
-                            <input type="text" id="sight-name" placeholder="Enter sightseeing name" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="sight-location">Location</label>
-                            <input type="text" id="sight-location" placeholder="Enter location" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="sight-description">Description</label>
-                            <textarea id="sight-description" placeholder="Enter description" class="form-textarea"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="sight-duration">Duration (hours)</label>
-                            <input type="number" id="sight-duration" placeholder="Enter duration" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="sight-price">Price (USD)</label>
-                            <input type="number" id="sight-price" placeholder="Enter price" class="form-input">
-                        </div>
-                        <div class="form-actions">
-                            <button class="btn btn-outline" id="prevButton2">PREVIOUS</button>
-                            <button class="btn btn-next" id="nextButton2">NEXT</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Pick Up Point Form -->
-                    <div class="form-content" id="pick-up-form">
-                        <h3 class="form-title">Pick Up Point Details</h3>
-                        <div class="form-group">
-                            <label for="pick-name">Pick Up Point Name</label>
-                            <input type="text" id="pick-name" placeholder="Enter pick up point name" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="pick-address">Address</label>
-                            <textarea id="pick-address" placeholder="Enter full address" class="form-textarea"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="pick-time">Pick Up Time</label>
-                            <input type="time" id="pick-time" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="pick-contact">Contact Person</label>
-                            <input type="text" id="pick-contact" placeholder="Enter contact person name" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="pick-phone">Phone Number</label>
-                            <input type="tel" id="pick-phone" placeholder="Enter phone number" class="form-input">
-                        </div>
-                        <div class="form-actions">
-                            <button class="btn btn-outline" id="prevButton3">PREVIOUS</button>
-                            <button class="btn btn-next" id="nextButton3">NEXT</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Drop Point Form -->
-                    <div class="form-content" id="drop-point-form">
-                        <h3 class="form-title">Drop Point Details</h3>
-                        <div class="form-group">
-                            <label for="drop-name">Drop Point Name</label>
-                            <input type="text" id="drop-name" placeholder="Enter drop point name" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="drop-address">Address</label>
-                            <textarea id="drop-address" placeholder="Enter full address" class="form-textarea"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="drop-time">Drop Time</label>
-                            <input type="time" id="drop-time" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="drop-contact">Contact Person</label>
-                            <input type="text" id="drop-contact" placeholder="Enter contact person name" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="drop-phone">Phone Number</label>
-                            <input type="tel" id="drop-phone" placeholder="Enter phone number" class="form-input">
-                        </div>
-                        <div class="form-actions">
-                            <button class="btn btn-outline" id="prevButton4">PREVIOUS</button>
-                            <button class="btn btn-primary" id="saveButton">SAVE ALL</button>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Right Preview Section -->
-                <div class="preview-section">
-                    <div class="preview-card">
-                        <div class="preview-header">
-                            <h3 class="preview-title">Preview</h3>
-                            <div class="three-dot-menu" id="previewMenu">
-                                <i class="fas fa-ellipsis-v"></i>
-                                <div class="dropdown-menu">
-                                    <div class="dropdown-item" id="viewDetails">View Full Details</div>
-                                    <div class="dropdown-item" id="editItem">Edit</div>
-                                    <div class="dropdown-item" id="deleteItem">Delete</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="preview-content">
-                            <div class="scrollable-preview" id="scrollablePreview">
-                                <!-- Preview data will be dynamically populated here -->
-                                <div class="preview-item">
-                                    <span class="preview-label">Name:</span>
-                                    <span class="preview-value" id="previewName">-</span>
-                                </div>
-                                <div class="preview-item">
-                                    <span class="preview-label">Location:</span>
-                                    <span class="preview-value" id="previewLocation">-</span>
-                                </div>
-                                <div class="preview-item">
-                                    <span class="preview-label">Country:</span>
-                                    <span class="preview-value" id="previewCountry">-</span>
-                                </div>
-                                <div class="preview-item">
-                                    <span class="preview-label">Status:</span>
-                                    <span class="preview-value" id="previewStatus">-</span>
-                                </div>
-                                <div class="preview-item">
-                                    <span class="preview-label">Rating:</span>
-                                    <span class="preview-value" id="previewRating">-</span>
-                                </div>
-                                <div class="preview-item">
-                                    <span class="preview-label">Description:</span>
-                                    <span class="preview-value" id="previewDescription">-</span>
-                                </div>
-                                <div class="preview-item">
-                                    <span class="preview-label">Highlights:</span>
-                                    <span class="preview-value" id="previewHighlights">-</span>
-                                </div>
-                                <!-- More preview items will be added dynamically -->
-                            </div>
-                        </div>
-                        
-                        <!-- Detail Card -->
-                        <div class="detail-card">
-                            <div class="detail-card-header">
-                                <h4 class="detail-card-title">Room Options</h4>
-                                <div class="three-dot-menu" id="detailCardMenu">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                    <div class="dropdown-menu">
-                                        <div class="dropdown-item" id="viewDetailCard">View</div>
-                                        <div class="dropdown-item" id="editDetailCard">Edit</div>
-                                        <div class="dropdown-item" id="deleteDetailCard">Delete</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="scrollable-detail-card">
-                                <div class="sub-cards-grid">
-                                    <!-- Sub-card 1 -->
-                                    <div class="sub-card">
-                                        <div class="sub-card-image">
-                                            <div class="image-placeholder">Overwater Villa</div>
-                                        </div>
-                                        <div class="sub-card-content">
-                                            <div class="sub-card-header">
-                                                <h5 class="sub-card-title">Overwater Villa</h5>
-                                                <span class="price-tag">$500/night</span>
-                                            </div>
-                                            <p class="sub-card-description">Private infinity pool with panoramic ocean views</p>
-                                            <div class="sub-card-features">
-                                                <span class="feature">2 Guests</span>
-                                                <span class="feature">King Bed</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Sub-card 2 -->
-                                    <div class="sub-card">
-                                        <div class="sub-card-image">
-                                            <div class="image-placeholder">Beach Suite</div>
-                                        </div>
-                                        <div class="sub-card-content">
-                                            <div class="sub-card-header">
-                                                <h5 class="sub-card-title">Beach Suite</h5>
-                                                <span class="price-tag">$350/night</span>
-                                            </div>
-                                            <p class="sub-card-description">Direct beach access with garden view</p>
-                                            <div class="sub-card-features">
-                                                <span class="feature">2 Guests</span>
-                                                <span class="feature">Queen Bed</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Sub-card 3 -->
-                                    <div class="sub-card">
-                                        <div class="sub-card-image">
-                                            <div class="image-placeholder">Deluxe Suite</div>
-                                        </div>
-                                        <div class="sub-card-content">
-                                            <div class="sub-card-header">
-                                                <h5 class="sub-card-title">Deluxe Suite</h5>
-                                                <span class="price-tag">$420/night</span>
-                                            </div>
-                                            <p class="sub-card-description">Ocean view with private balcony</p>
-                                            <div class="sub-card-features">
-                                                <span class="feature">2 Guests</span>
-                                                <span class="feature">King Bed</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Sub-card 4 -->
-                                    <div class="sub-card">
-                                        <div class="sub-card-image">
-                                            <div class="image-placeholder">Family Villa</div>
-                                        </div>
-                                        <div class="sub-card-content">
-                                            <div class="sub-card-header">
-                                                <h5 class="sub-card-title">Family Villa</h5>
-                                                <span class="price-tag">$650/night</span>
-                                            </div>
-                                            <p class="sub-card-description">Two bedrooms with shared living area</p>
-                                            <div class="sub-card-features">
-                                                <span class="feature">4 Guests</span>
-                                                <span class="feature">2 Bathrooms</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Sub-card 5 -->
-                                    <div class="sub-card">
-                                        <div class="sub-card-image">
-                                            <div class="image-placeholder">Presidential Suite</div>
-                                        </div>
-                                        <div class="sub-card-content">
-                                            <div class="sub-card-header">
-                                                <h5 class="sub-card-title">Presidential Suite</h5>
-                                                <span class="price-tag">$850/night</span>
-                                            </div>
-                                            <p class="sub-card-description">Luxury suite with butler service</p>
-                                            <div class="sub-card-features">
-                                                <span class="feature">2 Guests</span>
-                                                <span class="feature">Private Spa</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <div class="kpi-title">Sightseeing</div>
+            <div class="kpi-number">45</div>
+          </div>
+          <div class="kpi-icon">
+            <i class="fas fa-camera"></i>
+          </div>
         </div>
-        
-        <!-- Description Section -->
-        <div class="description-card">
-            <h2 class="section-title">Destination Overview</h2>
-            <p class="description-text">
-                Maldives Royal Retreat offers an unparalleled luxury experience in one of the world's most breathtaking destinations. 
-                With crystal-clear turquoise waters, pristine white sand beaches, and overwater villas, this resort provides the ultimate 
-                tropical getaway. Our guests enjoy world-class dining, exceptional spa treatments, and personalized service that exceeds 
-                expectations. Located in the heart of the Indian Ocean, this exclusive destination is accessible by seaplane from Male 
-                International Airport.
-            </p>
-            
-            <h3 class="section-title">Key Highlights</h3>
-            <div class="highlights">
-                <div class="highlight-item">
-                    <i class="fas fa-check-circle highlight-icon"></i>
-                    <span>Overwater Villas with Private Pools</span>
-                </div>
-                <div class="highlight-item">
-                    <i class="fas fa-check-circle highlight-icon"></i>
-                    <span>Underwater Restaurant Experience</span>
-                </div>
-                <div class="highlight-item">
-                    <i class="fas fa-check-circle highlight-icon"></i>
-                    <span>World-Class Spa & Wellness Center</span>
-                </div>
-                <div class="highlight-item">
-                    <i class="fas fa-check-circle highlight-icon"></i>
-                    <span>Marine Life Conservation Programs</span>
-                </div>
-                <div class="highlight-item">
-                    <i class="fas fa-check-circle highlight-icon"></i>
-                    <span>Private Beach Dinners</span>
-                </div>
-                <div class="highlight-item">
-                    <i class="fas fa-check-circle highlight-icon"></i>
-                    <span>24/7 Personal Butler Service</span>
-                </div>
-            </div>
-            
-            <h3 class="section-title">Ideal Stay Months</h3>
-            <div class="months">
-                <div class="month-chip">December</div>
-                <div class="month-chip">January</div>
-                <div class="month-chip">February</div>
-                <div class="month-chip">March</div>
-                <div class="month-chip">April</div>
-                <div class="month-chip">November</div>
-            </div>
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <div class="kpi-title">Pick Up Point</div>
+            <div class="kpi-number">17</div>
+          </div>
+          <div class="kpi-icon">
+            <i class="fas fa-car-side"></i>
+          </div>
         </div>
-        
-        <!-- Gallery Section -->
-        <div class="gallery-section">
-            <h2 class="section-title">Gallery</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <div class="gallery-img">Beach Villa</div>
-                </div>
-                <div class="gallery-item">
-                    <div class="gallery-img">Underwater Restaurant</div>
-                </div>
-                <div class="gallery-item">
-                    <div class="gallery-img">Spa Treatment Room</div>
-                </div>
-                <div class="gallery-item">
-                    <div class="gallery-img">Sunset View</div>
-                </div>
+        <div class="kpi-card">
+          <div class="kpi-content">
+            <div class="kpi-title">Drop Point</div>
+            <div class="kpi-number">9</div>
+          </div>
+          <div class="kpi-icon">
+            <i class="fas fa-car-crash"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-card-container">
+        <div class="tabs-container">
+          <div class="tabs">
+            <div
+              class="tab active"
+              data-tab="destination"
+            >
+              DESTINATION
             </div>
+            <div class="tab" data-tab="sub-destination">SUB DESTINATION</div>
+            <div class="tab" data-tab="sightseeing">SIGHTSEEING</div>
+            <div class="tab" data-tab="pick-up">PICK UP POINT</div>
+            <div class="tab" data-tab="drop-point">DROP POINT</div>
+          </div>
         </div>
-        
-        <!-- Amenities Section -->
-        <div class="amenities-section">
-            <h2 class="section-title">Amenities</h2>
-            <div class="amenities-grid">
-                <div class="amenity-card">
-                    <div class="amenity-icon">
-                        <i class="fas fa-wifi"></i>
-                    </div>
-                    <div class="amenity-name">Free WiFi</div>
-                </div>
-                
-                <div class="amenity-card">
-                    <div class="amenity-icon">
-                        <i class="fas fa-water"></i>
-                    </div>
-                    <div class="amenity-name">Ocean View</div>
-                </div>
-                
-                <div class="amenity-card">
-                    <div class="amenity-icon">
-                        <i class="fas fa-swimming-pool"></i>
-                    </div>
-                    <div class="amenity-name">Pool Access</div>
-                </div>
-                
-                <div class="amenity-card">
-                    <div class="amenity-icon">
-                        <i class="fas fa-utensils"></i>
-                    </div>
-                    <div class="amenity-name">In-Room Dining</div>
-                </div>
-                
-                <div class="amenity-card">
-                    <div class="amenity-icon">
-                        <i class="fas fa-spa"></i>
-                    </div>
-                    <div class="amenity-name">Yoga Deck</div>
-                </div>
-                
-                <div class="amenity-card">
-                    <div class="amenity-icon">
-                        <i class="fas fa-car"></i>
-                    </div>
-                    <div class="amenity-name">24/7 Chauffeur</div>
-                </div>
+
+        <div class="form-preview-container">
+          <div class="form-stack-container">
+            <div
+              class="form-card mb-6 bg-white rounded-xl shadow-sm p-6 transition-all duration-300"
+              id="destination-form-card" style="background-color: #dbeafe;"
+            >
+              <h3 class="form-title mb-4">Destination Details</h3>
+              <div class="form-content active" id="destination-form">
+                <form class="form-container" id="form-destination">
+                  <input type="hidden" id="destination-id" value="" />
+                  <div class="form-group">
+                    <label>DESTINATION NAME</label>
+                    <input
+                      type="text"
+                      id="destination-name"
+                      placeholder="e.g., Manali"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="button" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-save">Save</button>
+                  </div>
+                </form>
+              </div>
             </div>
+
+            <div
+              class="form-card mb-6 bg-white rounded-xl shadow-sm p-6 transition-all duration-300"
+              id="sub-destination-form-card" style="background-color: #e0e7ff;"
+            >
+              <h3 class="form-title mb-4">Sub Destination Details</h3>
+              <div class="form-content" id="sub-destination-form">
+                <form class="form-container" id="form-sub-destination">
+                  <input type="hidden" id="sub-destination-id" value="" />
+                  <div class="form-group">
+                    <label>SELECT DESTINATION</label>
+                    <select id="sub-dest-parent" required>
+                      <option value="">-- Select a destination --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>SUB-DESTINATION NAME</label>
+                    <input
+                      type="text"
+                      id="sub-destination-name"
+                      placeholder="e.g., Solang Valley"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="button" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-save">Save</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div
+              class="form-card mb-6 bg-white rounded-xl shadow-sm p-6 transition-all duration-300"
+              id="sightseeing-form-card" style="background-color: #dcfce7;"
+            >
+              <h3 class="form-title mb-4">Sightseeing Details</h3>
+              <div class="form-content" id="sightseeing-form">
+                <form class="form-container" id="form-sightseeing">
+                  <input type="hidden" id="sightseeing-id" value="" />
+                  <div class="form-group">
+                    <label>SELECT SUB-DESTINATION</label>
+                    <select id="sightseeing-sub-dest-parent" required>
+                      <option value="">-- Select a sub-destination --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>SIGHTSEEING NAME</label>
+                    <input
+                      type="text"
+                      id="sightseeing-name"
+                      placeholder="e.g., Rohtang Pass View Point"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="button" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-save">Save</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div
+              class="form-card mb-6 bg-white rounded-xl shadow-sm p-6 transition-all duration-300"
+              id="pick-up-form-card" style="background-color: #ffedd5;"
+            >
+              <h3 class="form-title mb-4">Pick Up Point Details</h3>
+              <div class="form-content" id="pick-up-form">
+                <form class="form-container" id="form-pick-up">
+                  <input type="hidden" id="pick-up-id" value="" />
+                  <div class="form-group">
+                    <label>SELECT DESTINATION</label>
+                    <select id="pick-up-dest-parent" required>
+                      <option value="">-- Select a destination --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>PICKUP POINT NAME</label>
+                    <input
+                      type="text"
+                      id="pick-up-name"
+                      placeholder="e.g., Chandigarh Airport"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="button" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-save">Save</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div
+              class="form-card mb-6 bg-white rounded-xl shadow-sm p-6 transition-all duration-300"
+              id="drop-point-form-card" style="background-color: #fee2e2;"
+            >
+              <h3 class="form-title mb-4">Drop Point Details</h3>
+              <div class="form-content" id="drop-point-form">
+                <form class="form-container" id="form-drop-point">
+                  <input type="hidden" id="drop-point-id" value="" />
+                  <div class="form-group">
+                    <label>SELECT DESTINATION</label>
+                    <select id="drop-point-dest-parent" required>
+                      <option value="">-- Select a destination --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>DROP POINT NAME</label>
+                    <input
+                      type="text"
+                      id="drop-point-name"
+                      placeholder="e.g., Chandigarh Railway Station"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="button" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-save">Save</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-section">
+            <div class="preview-card">
+              <div class="preview-header">
+                <h4 class="preview-title">Preview Card (Dynamic List)</h4>
+                <div class="three-dot-menu" id="previewMenu">
+                  <i class="fas fa-ellipsis-v"></i>
+                  <div class="dropdown-menu">
+                    <div class="dropdown-item" id="viewDetails">
+                      View All Details
+                    </div>
+                    <div class="dropdown-item" id="deleteAll">
+                      Delete All Items
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:16px; align-items:center; margin-bottom:20px; padding:12px 0;">
+                <div style="flex:1; position:relative;">
+                  <input type="text" placeholder="Search saved items..." style="width:100%; padding:14px 44px 14px 16px; border-radius:12px; border:2px solid #e2e8f0; font-size:15px; font-weight:600; outline:none; transition:all 0.2s;" onfocus="this.style.borderColor='#2563eb'" onblur="this.style.borderColor='#e2e8f0'">
+                  <i class="fas fa-search" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); color:#64748b;"></i>
+                </div>
+                <select style="padding:14px 20px; border-radius:12px; border:2px solid #e2e8f0; font-size:15px; font-weight:600; background:white; min-width:140px; outline:none;">
+                  <option>All Types</option>
+                </select>
+              </div>
+
+              <div class="preview-content">
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; max-height:80vh; overflow-y:auto; padding-right:8px;">
+                  <div id="card-list-container" class="card-list-container">
+                    <p
+                      id="no-data-message"
+                      style="text-align: center; color: #94a3b8; padding: 50px"
+                    >
+                      No saved items yet. Use the forms on the left to add data.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        
-        <!-- CTA Section -->
-        <div class="cta-section">
-            <button class="btn btn-outline">View Bookings</button>
-            <button class="btn btn-primary">Manage Destination</button>
+      </div>
+      <div class="description-card">
+        <h2 class="section-title">Destination Description</h2>
+        <p class="description-text">
+          The Maldives Royal Retreat offers an unparalleled luxury experience
+          with pristine beaches, crystal-clear waters, and exclusive overwater
+          bungalows. It is the perfect destination for couples and families
+          seeking tranquility and premium service in a breathtaking setting.
+        </p>
+        <h3 class="section-title">Key Highlights</h3>
+        <div class="highlights">
+          <div class="highlight-item">
+            <i class="fas fa-check-circle highlight-icon"></i>
+            <span>Overwater & Beach Villas</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-check-circle highlight-icon"></i>
+            <span>Exclusive Water Sports Programs</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-check-circle highlight-icon"></i>
+            <span>Private Beach Dinners</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-check-circle highlight-icon"></i>
+            <span>24/7 Personal Butler Service</span>
+          </div>
         </div>
+        <h3 class="section-title">Ideal Stay Months</h3>
+        <div class="months">
+          <div class="month-chip">December</div>
+          <div class="month-chip">January</div>
+          <div class="month-chip">February</div>
+          <div class="month-chip">March</div>
+          <div class="month-chip">April</div>
+          <div class="month-chip">November</div>
+        </div>
+      </div>
+
+      <div class="gallery-section">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <div class="gallery-img">Beach Villa</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-img">Underwater Restaurant</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-img">Spa Treatment Room</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-img">Sunset View</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="amenities-section">
+        <h2 class="section-title">Amenities</h2>
+        <div class="amenities-grid">
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="fas fa-wifi"></i>
+            </div>
+            <div class="amenity-name">Free WiFi</div>
+          </div>
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="fas fa-water"></i>
+            </div>
+            <div class="amenity-name">Ocean View</div>
+          </div>
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="fas fa-swimming-pool"></i>
+            </div>
+            <div class="amenity-name">Pool Access</div>
+          </div>
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <div class="amenity-name">In-Room Dining</div>
+          </div>
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="fas fa-spa"></i>
+            </div>
+            <div class="amenity-name">Yoga Deck</div>
+          </div>
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="fas fa-car"></i>
+            </div>
+            <div class="amenity-name">24/7 Chauffeur</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <button class="btn btn-outline">View Bookings</button>
+        <button class="btn btn-primary">Manage Destination</button>
+      </div>
     </div>
-    
+
     <script>
-        // Tab switching functionality
-        const tabs = document.querySelectorAll('.tab');
-        const formContents = document.querySelectorAll('.form-content');
-        
-        // Form navigation buttons
-        const nextButtons = [
-            document.getElementById('nextButton'),
-            document.getElementById('nextButton1'),
-            document.getElementById('nextButton2'),
-            document.getElementById('nextButton3')
-        ];
-        
-        const prevButtons = [
-            document.getElementById('prevButton1'),
-            document.getElementById('prevButton2'),
-            document.getElementById('prevButton3'),
-            document.getElementById('prevButton4')
-        ];
-        
-        // Preview elements
-        const previewElements = {
-            name: document.getElementById('previewName'),
-            location: document.getElementById('previewLocation'),
-            country: document.getElementById('previewCountry'),
-            status: document.getElementById('previewStatus'),
-            rating: document.getElementById('previewRating'),
-            description: document.getElementById('previewDescription'),
-            highlights: document.getElementById('previewHighlights')
+      // Global Array to store saved items
+      let savedItems = [
+        {
+          id: 1,
+          type: "destination",
+          name: "Maldives",
+          parentId: null,
+          parentName: "N/A",
+          location: "South Asia",
+          rating: 4.9,
+          status: "Active",
+          updateDate: new Date().toLocaleDateString(),
+          subDestCount: 12,
+          sightseeingCount: 28,
+        },
+        {
+          id: 2,
+          type: "sub-destination",
+          name: "Manali",
+          parentId: 1,
+          parentName: "Maldives",
+          location: "Himachal Pradesh, India",
+          rating: 4.2,
+          status: "Pending",
+          updateDate: new Date(Date.now() - 86400000).toLocaleDateString(),
+          sightseeingCount: 5,
+          pickupCount: 0,
+        },
+        {
+          id: 3,
+          type: "sightseeing",
+          name: "Solang Valley",
+          parentId: 2,
+          parentName: "Manali",
+          location: "Manali, India",
+          rating: 4.7,
+          status: "Active",
+          updateDate: new Date().toLocaleDateString(),
+          typeSpecific: "Adventure Spot",
+        },
+        {
+          id: 4,
+          type: "pick-up",
+          name: "Delhi Airport",
+          parentId: 1,
+          parentName: "Maldives",
+          location: "Delhi, India",
+          rating: 4.1,
+          status: "Active",
+          updateDate: new Date().toLocaleDateString(),
+          typeSpecific: "International Gateway",
+        },
+      ];
+
+      // Array defining the logical sequence of forms for auto-switching
+      const formSequence = [
+        "destination",
+        "sub-destination",
+        "sightseeing",
+        "pick-up",
+        "drop-point",
+      ];
+
+      let nextId = 5;
+
+      // Form and Tab elements
+      const tabs = document.querySelectorAll(".tab");
+      const formContents = document.querySelectorAll(".form-content");
+      const formContainers = {
+        destination: document.getElementById("form-destination"),
+        "sub-destination": document.getElementById("form-sub-destination"),
+        sightseeing: document.getElementById("form-sightseeing"),
+        "pick-up": document.getElementById("form-pick-up"),
+        "drop-point": document.getElementById("form-drop-point"),
+      };
+      const cardListContainer = document.getElementById("card-list-container");
+      const noDataMessage = document.getElementById("no-data-message");
+      const searchInput = document.querySelector('input[placeholder="Search saved items..."]');
+      const filterSelect = document.querySelector('select');
+      const formCards = document.querySelectorAll(".form-card");
+
+      // ==================== HELPER FUNCTIONS ====================
+
+      function generateUniqueId() {
+        return nextId++;
+      }
+
+      function getStarRatingHTML(rating) {
+        const fullStars = Math.floor(rating);
+        const halfStar = rating % 1 >= 0.5;
+        let starsHTML = "";
+        for (let i = 0; i < fullStars; i++) {
+          starsHTML += '<i class="fas fa-star rating-stars"></i>';
+        }
+        if (halfStar) {
+          starsHTML += '<i class="fas fa-star-half-alt rating-stars"></i>';
+        }
+        const emptyStars = 5 - Math.ceil(rating);
+        for (let i = 0; i < emptyStars; i++) {
+          starsHTML += '<i class="far fa-star rating-stars"></i>';
+        }
+        return `<span class="rating-stars">${starsHTML}</span><span class="rating-number">${rating.toFixed(
+          1
+        )}</span>`;
+      }
+
+      function getIconHTML(type) {
+        switch (type) {
+          case "destination":
+            return '<i class="fas fa-globe-asia"></i>';
+          case "sub-destination":
+            return '<i class="fas fa-map-pin"></i>';
+          case "sightseeing":
+            return '<i class="fas fa-camera"></i>';
+          case "pick-up":
+            return '<i class="fas fa-car-side"></i>';
+          case "drop-point":
+            return '<i class="fas fa-car-crash"></i>';
+          default:
+            return '<i class="fas fa-map"></i>';
+        }
+      }
+
+      function getChipsHTML(item) {
+        let chips = "";
+        switch (item.type) {
+          case "destination":
+            chips += `<div class="stat-chip">${
+              item.subDestCount || 0
+            } Sub-Destinations</div>`;
+            chips += `<div class="stat-chip">${
+              item.sightseeingCount || 0
+            } Sightseeings</div>`;
+            break;
+          case "sub-destination":
+            chips += `<div class="stat-chip">${
+              item.sightseeingCount || 0
+            } Sightseeings</div>`;
+            chips += `<div class="stat-chip">${
+              item.pickupCount || 0
+            } Pick-Up Points</div>`;
+            break;
+          case "sightseeing":
+            chips += `<div class="stat-chip">${
+              item.typeSpecific || "Point of Interest"
+            }</div>`;
+            chips += `<div class="stat-chip">Rating: ${item.rating.toFixed(
+              1
+            )}</div>`;
+            break;
+          case "pick-up":
+          case "drop-point":
+            chips += `<div class="stat-chip">Destination: ${item.parentName}</div>`;
+            chips += `<div class="stat-chip">${
+              item.typeSpecific || "Transportation Hub"
+            }</div>`;
+            break;
+        }
+        chips += `<div class="stat-chip">Last Update: ${item.updateDate}</div>`;
+        return chips;
+      }
+
+      function getParentOptions(type) {
+        let parentType;
+        if (
+          type === "sub-destination" ||
+          type === "pick-up" ||
+          type === "drop-point"
+        ) {
+          parentType = "destination";
+        } else if (type === "sightseeing") {
+          parentType = "sub-destination";
+        } else {
+          return; // Destination has no parent
+        }
+
+        const selectId =
+          type === "sub-destination"
+            ? "sub-dest-parent"
+            : type === "sightseeing"
+            ? "sightseeing-sub-dest-parent"
+            : type === "pick-up"
+            ? "pick-up-dest-parent"
+            : "drop-point-dest-parent";
+        const selectElement = document.getElementById(selectId);
+        if (!selectElement) return;
+
+        selectElement.innerHTML =
+          '<option value="">-- Select a ' +
+          parentType.replace("-", " ") +
+          " --</option>";
+
+        const options = savedItems.filter((item) => item.type === parentType);
+        options.forEach((item) => {
+          const option = document.createElement("option");
+          option.value = item.id;
+          option.textContent = item.name;
+          selectElement.appendChild(option);
+        });
+      }
+
+      // ==================== RENDERING & CRUD ====================
+
+      function renderCards() {
+        // Filter and Search Logic
+        const searchTerm = searchInput.value.toLowerCase();
+        const filterValue = filterSelect.value;
+
+        const filteredItems = savedItems.filter((item) => {
+          const matchesSearch =
+            item.name.toLowerCase().includes(searchTerm) ||
+            item.location.toLowerCase().includes(searchTerm) ||
+            item.type.toLowerCase().includes(searchTerm);
+
+          const matchesFilter =
+            filterValue === "all" || item.type === filterValue;
+
+          return matchesSearch && matchesFilter;
+        });
+
+        cardListContainer.innerHTML = ""; // Clear existing cards
+
+        if (filteredItems.length === 0) {
+          noDataMessage.style.display = "block";
+          return;
+        }
+        noDataMessage.style.display = "none";
+
+        filteredItems.forEach((item) => {
+          const cardHTML = `
+                    <div class="data-preview-card" data-id="${
+                      item.id
+                    }" data-type="${item.type}">
+                        <div class="card-left-section">
+                            ${getIconHTML(item.type)}
+                        </div>
+                        <div class="card-right-content">
+                            <div class="card-top-info">
+                                <div class="card-header-row">
+                                    <h4 class="card-title">${item.name}</h4>
+                                    <span class="card-status-badge">${
+                                      item.status
+                                    }</span>
+                                </div>
+                                <p class="card-subtitle">${item.type
+                                  .replace("-", " ")
+                                  .toUpperCase()} / ${
+            item.parentName !== "N/A" ? item.parentName : ""
+          }</p>
+                            </div>
+
+                            <div class="card-details-row">
+                                <div class="card-rating-location">
+                                    ${
+                                      item.rating
+                                        ? getStarRatingHTML(item.rating)
+                                        : ""
+                                    }
+                                    <span class="card-location"><i class="fas fa-map-marker-alt"></i> ${
+                                      item.location
+                                    }</span>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn-view-details" data-action="view" data-id="${
+                                      item.id
+                                    }">View Details</button>
+                                    <div class="btn-icon" data-action="edit" data-id="${
+                                      item.id
+                                    }"><i class="fas fa-edit"></i></div>
+                                    <div class="btn-icon" data-action="delete" data-id="${
+                                      item.id
+                                    }"><i class="fas fa-trash-alt"></i></div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-stats-row">
+                                ${getChipsHTML(item)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+          cardListContainer.insertAdjacentHTML("beforeend", cardHTML);
+        });
+
+        // Reattach event listeners to new cards
+        attachCardEventListeners();
+      }
+
+      function getFormData(type) {
+        const form = formContainers[type];
+        if (!form) return null;
+
+        const baseData = {
+          id: document.getElementById(`${type}-id`).value
+            ? parseInt(document.getElementById(`${type}-id`).value)
+            : generateUniqueId(),
+          type: type,
+          name: document.getElementById(
+            `${
+              type === "pick-up" || type === "drop-point"
+                ? type + "-name"
+                : type + "-name"
+            }`
+          ).value,
+          status: "Active", // Default status for new items
+          updateDate: new Date().toLocaleDateString(),
+          rating: 4.5, // Default rating
+          location: "",
+          parentId: null,
+          parentName: "N/A",
         };
-        
-        // Tab switching function
-        function switchTab(tabIndex) {
-            // Remove active class from all tabs
-            tabs.forEach(t => t.classList.remove('active'));
-            
-            // Add active class to the selected tab
-            tabs[tabIndex].classList.add('active');
-            
-            // Hide all form contents
-            formContents.forEach(form => form.classList.remove('active'));
-            
-            // Show corresponding form content
-            formContents[tabIndex].classList.add('active');
+
+        // Type-specific logic
+        if (type === "destination") {
+          baseData.location = document.getElementById(
+            "destination-country"
+          ).value;
+          baseData.rating =
+            parseFloat(document.getElementById("destination-rating").value) ||
+            4.5;
+          // Add dummy counts
+          baseData.subDestCount = savedItems.filter(
+            (i) => i.type === "sub-destination" && i.parentId === baseData.id
+          ).length;
+          baseData.sightseeingCount = savedItems.filter(
+            (i) =>
+              i.type === "sightseeing" &&
+              i.parentId === savedItems.find((d) => d.id === baseData.id)?.id
+          ).length; // Simplified
+        } else if (type === "sub-destination") {
+          const parentSelect = document.getElementById("sub-dest-parent");
+          const parentItem = savedItems.find(
+            (i) => i.id == parentSelect.value && i.type === "destination"
+          );
+
+          baseData.parentId = parseInt(parentSelect.value);
+          baseData.parentName = parentItem
+            ? parentItem.name
+            : "Unknown Destination";
+          baseData.location = parentItem
+            ? parentItem.location.split(",")[0].trim()
+            : "Unknown City";
+          baseData.sightseeingCount = savedItems.filter(
+            (i) => i.type === "sightseeing" && i.parentId === baseData.id
+          ).length;
+          baseData.pickupCount = savedItems.filter(
+            (i) => i.type === "pick-up" && i.parentId === baseData.parentId
+          ).length;
+          baseData.rating = 4.2; // Default rating
+        } else if (type === "sightseeing") {
+          const parentSelect = document.getElementById(
+            "sightseeing-sub-dest-parent"
+          );
+          const parentItem = savedItems.find(
+            (i) => i.id == parentSelect.value && i.type === "sub-destination"
+          );
+
+          baseData.parentId = parseInt(parentSelect.value);
+          baseData.parentName = parentItem
+            ? parentItem.name
+            : "Unknown Sub-Destination";
+          baseData.location = parentItem
+            ? parentItem.location
+            : "Unknown Location";
+          baseData.rating = 4.7;
+          baseData.typeSpecific = "View Point";
+        } else if (type === "pick-up" || type === "drop-point") {
+          const selectId =
+            type === "pick-up"
+              ? "pick-up-dest-parent"
+              : "drop-point-dest-parent";
+          const parentSelect = document.getElementById(selectId);
+          const parentItem = savedItems.find(
+            (i) => i.id == parentSelect.value && i.type === "destination"
+          );
+
+          baseData.parentId = parseInt(parentSelect.value);
+          baseData.parentName = parentItem
+            ? parentItem.name
+            : "Unknown Destination";
+          baseData.location = parentItem
+            ? parentItem.location.split(",")[0].trim()
+            : "Unknown City";
+          baseData.rating = 4.0;
+          baseData.name = document.getElementById(`${type}-name`).value;
         }
-        
-        // Next button functionality
-        nextButtons.forEach((button, index) => {
-            button.addEventListener('click', (e) => {
-                e.preventDefault();
-                
-                // Save form data and update preview
-                saveFormData(index);
-                updatePreview();
-                
-                // Switch to next tab
-                if (index < tabs.length - 1) {
-                    switchTab(index + 1);
-                }
-            });
-        });
-        
-        // Previous button functionality
-        prevButtons.forEach((button, index) => {
-            button.addEventListener('click', (e) => {
-                e.preventDefault();
-                
-                // Switch to previous tab
-                switchTab(index);
-            });
-        });
-        
-        // Tab click functionality
-        tabs.forEach((tab, index) => {
-            tab.addEventListener('click', () => {
-                switchTab(index);
-            });
-        });
-        
-        // Save form data function
-        function saveFormData(currentTabIndex) {
-            // This is where you would typically save the form data to a database or state
-            // For now, we'll just log it to the console
-            console.log(`Saved data from tab ${currentTabIndex}`);
+
+        return baseData;
+      }
+
+      function clearForm(type) {
+        const form = formContainers[type];
+        if (form) {
+          form.reset();
+          // Clear hidden ID for new item creation
+          document.getElementById(`${type}-id`).value = "";
+          // Optional: Update parent dropdowns after clearing form
+          if (type !== "destination") {
+            updateParentDropdowns();
+          }
         }
-        
-        // Update preview function
-        function updatePreview() {
-            // Get form data
-            const destName = document.getElementById('dest-name').value || '-';
-            const destLocation = document.getElementById('dest-location').value || '-';
-            const destCountry = document.getElementById('dest-country').value || '-';
-            const destStatus = document.querySelector('input[name="dest-status"]:checked').value || '-';
-            const destRating = document.getElementById('dest-rating').value || '-';
-            const destDescription = document.getElementById('dest-description').value || '-';
-            const destHighlights = document.getElementById('dest-highlights').value || '-';
-            
-            // Update preview
-            previewElements.name.textContent = destName;
-            previewElements.location.textContent = destLocation;
-            previewElements.country.textContent = destCountry;
-            previewElements.status.textContent = destStatus.charAt(0).toUpperCase() + destStatus.slice(1);
-            previewElements.rating.textContent = destRating + ' Stars';
-            previewElements.description.textContent = destDescription;
-            previewElements.highlights.textContent = destHighlights;
+      }
+
+      function handleSave(event) {
+        event.preventDefault();
+        const form = event.target;
+        const activeTab = document
+          .querySelector(".tab.active")
+          .getAttribute("data-tab");
+
+        // Simple validation check for required inputs
+        const requiredInputs = form.querySelectorAll("[required]");
+        let isValid = true;
+        requiredInputs.forEach((input) => {
+          if (!input.value) {
+            isValid = false;
+            input.focus();
+          }
+        });
+
+        if (!isValid) {
+          alert("Please fill in all required fields.");
+          return;
         }
-        
-        // Three-dot menu functionality
-        const previewMenu = document.getElementById('previewMenu');
-        const viewDetails = document.getElementById('viewDetails');
-        const editItem = document.getElementById('editItem');
-        const deleteItem = document.getElementById('deleteItem');
-        
-        previewMenu.addEventListener('click', (e) => {
-            e.stopPropagation();
-            previewMenu.classList.toggle('active');
+
+        const newItem = getFormData(activeTab);
+
+        // Check if item already exists (Edit mode)
+        const existingIndex = savedItems.findIndex(
+          (item) => item.id === newItem.id
+        );
+
+        if (existingIndex !== -1) {
+          savedItems[existingIndex] = newItem; // Update existing item
+          alert(`Updated ${newItem.name} (${newItem.type}).`);
+        } else {
+          savedItems.push(newItem); // Add new item
+          alert(`Saved new ${newItem.type}: ${newItem.name}.`);
+        }
+
+        // 1. Clear the current form
+        clearForm(activeTab);
+        // 2. Update dropdowns and preview list
+        updateParentDropdowns();
+        renderCards();
+
+        // 3. --- NEW LOGIC FOR AUTOMATIC TAB SWITCHING ---
+        const activeTabId = activeTab;
+        const currentIndex = formSequence.indexOf(activeTabId);
+
+        if (currentIndex !== -1) {
+          // Calculate the index of the next form in the sequence (looping back to start if at the end)
+          const nextIndex = (currentIndex + 1) % formSequence.length;
+          const nextTabId = formSequence[nextIndex];
+
+          // Find the next tab element and simulate a click to switch tabs
+          const nextTabElement = document.querySelector(
+            `.tab[data-tab="${nextTabId}"]`
+          );
+          if (nextTabElement) {
+            // Simulate click to switch tabs (this runs the logic in the tab listener)
+            nextTabElement.click();
+            // Optional: Scroll the new active form card into view for better UX
+            document
+              .getElementById(nextTabId + "-form-card")
+              .scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+        // --- END NEW LOGIC ---
+      }
+
+      function handleEdit(id, type) {
+        const itemToEdit = savedItems.find((item) => item.id === id);
+        if (!itemToEdit) return;
+
+        // 1. Switch to the correct tab/form
+        tabs.forEach((tab) => {
+          if (tab.getAttribute("data-tab") === type) {
+            tab.click();
+          }
         });
-        
-        // Close dropdown when clicking elsewhere
-        document.addEventListener('click', () => {
-            previewMenu.classList.remove('active');
+
+        // 2. Populate the form
+        const form = formContainers[type];
+        if (!form) return;
+
+        // Set ID first (important for saving logic)
+        document.getElementById(`${type}-id`).value = itemToEdit.id;
+
+        if (type === "destination") {
+          document.getElementById("destination-name").value = itemToEdit.name;
+          document.getElementById("destination-country").value =
+            itemToEdit.location;
+          document.getElementById("destination-rating").value =
+            itemToEdit.rating;
+        } else if (type === "sub-destination") {
+          document.getElementById("sub-dest-parent").value =
+            itemToEdit.parentId;
+          document.getElementById("sub-destination-name").value =
+            itemToEdit.name;
+        } else if (type === "sightseeing") {
+          document.getElementById("sightseeing-sub-dest-parent").value =
+            itemToEdit.parentId;
+          document.getElementById("sightseeing-name").value = itemToEdit.name;
+        } else if (type === "pick-up") {
+          document.getElementById("pick-up-dest-parent").value =
+            itemToEdit.parentId;
+          document.getElementById("pick-up-name").value = itemToEdit.name;
+        } else if (type === "drop-point") {
+          document.getElementById("drop-point-dest-parent").value =
+            itemToEdit.parentId;
+          document.getElementById("drop-point-name").value = itemToEdit.name;
+        }
+
+        formCards.forEach((card) =>
+          card.classList.remove("z-10", "scale-105", "shadow-xl")
+        );
+        form
+          .closest(".form-card")
+          .classList.add("z-10", "scale-105", "shadow-xl"); // Subtle highlight
+
+        alert(`Editing ${itemToEdit.name} (${itemToEdit.type}).`);
+      }
+
+      function handleDelete(id) {
+        const itemToDelete = savedItems.find((item) => item.id === id);
+        if (!itemToDelete) return;
+
+        if (
+          confirm(
+            `Are you sure you want to delete ${itemToDelete.name} (${itemToDelete.type})?`
+          )
+        ) {
+          savedItems = savedItems.filter((item) => item.id !== id);
+          renderCards();
+          updateParentDropdowns();
+          alert(`Deleted ${itemToDelete.name}.`);
+        }
+      }
+
+      function updateParentDropdowns() {
+        getParentOptions("sub-destination");
+        getParentOptions("sightseeing");
+        getParentOptions("pick-up");
+        getParentOptions("drop-point");
+      }
+
+      // ==================== EVENT LISTENERS ====================
+
+      // 1. Tab Switching Functionality
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetTab = tab.getAttribute("data-tab");
+
+          // Remove 'active' from all tabs and form contents
+          tabs.forEach((t) => t.classList.remove("active"));
+          formContents.forEach((content) => content.classList.remove("active"));
+          formCards.forEach((card) =>
+            card.classList.remove("z-10", "scale-105", "shadow-xl")
+          );
+
+          // Add 'active' to the clicked tab and its corresponding form content
+          tab.classList.add("active");
+          const targetContent = document.getElementById(targetTab + "-form");
+          if (targetContent) targetContent.classList.add("active");
+
+          // Clear the form to prepare for a new entry (unless editing)
+          clearForm(targetTab);
         });
-        
-        // Prevent closing when clicking inside dropdown
-        document.querySelector('.dropdown-menu').addEventListener('click', (e) => {
-            e.stopPropagation();
+      });
+
+      // 2. Form Submission (Save Button)
+      Object.values(formContainers).forEach((form) => {
+        if (form) {
+          form.addEventListener("submit", handleSave);
+        }
+      });
+
+      // 3. Cancel Button Functionality
+      document.querySelectorAll(".btn-cancel").forEach((button) => {
+        button.addEventListener("click", function () {
+          const activeTab = document
+            .querySelector(".tab.active")
+            .getAttribute("data-tab");
+          clearForm(activeTab);
+          alert("Form cleared/cancelled.");
         });
-        
-        // View Full Details functionality
-        viewDetails.addEventListener('click', () => {
-            alert('View Full Details clicked! In a real application, this would open a modal or navigate to a detailed view.');
-        });
-        
-        // Edit functionality
-        editItem.addEventListener('click', () => {
-            alert('Edit clicked! In a real application, this would enable editing mode.');
-        });
-        
-        // Delete functionality
-        deleteItem.addEventListener('click', () => {
-            if (confirm('Are you sure you want to delete this destination?')) {
-                alert('Destination deleted! In a real application, this would remove the destination from the database.');
-            }
-        });
-        
-        // Detail Card Menu Functionality
-        const detailCardMenu = document.getElementById('detailCardMenu');
-        const viewDetailCard = document.getElementById('viewDetailCard');
-        const editDetailCard = document.getElementById('editDetailCard');
-        const deleteDetailCard = document.getElementById('deleteDetailCard');
-        
-        detailCardMenu.addEventListener('click', (e) => {
-            e.stopPropagation();
-            detailCardMenu.classList.toggle('active');
-        });
-        
-        // View Detail Card functionality
-        viewDetailCard.addEventListener('click', () => {
-            // Open a new window or tab with a dummy URL
-            window.open('full-detail.html', '_blank');
-        });
-        
-        // Edit Detail Card functionality
-        editDetailCard.addEventListener('click', () => {
-            alert('Edit mode activated!');
-        });
-        
-        // Delete Detail Card functionality
-        deleteDetailCard.addEventListener('click', () => {
-            if (confirm('Are you sure you want to delete this detail card?')) {
-                alert('Deleted!');
-            }
-        });
-        
-        // Close dropdown when clicking elsewhere
-        document.addEventListener('click', (e) => {
-            if (!detailCardMenu.contains(e.target)) {
-                detailCardMenu.classList.remove('active');
-            }
-        });
-        
-        // Save All button functionality
-        document.getElementById('saveButton').addEventListener('click', (e) => {
-            e.preventDefault();
-            saveFormData(4); // Save data from the last form
-            updatePreview();
-            alert('All data saved successfully!');
-        });
+      });
+
+      // 4. Card Action Buttons (Edit/Delete/View)
+      function attachCardEventListeners() {
+        document
+          .querySelectorAll(
+            ".data-preview-card .btn-icon, .data-preview-card .btn-view-details"
+          )
+          .forEach((button) => {
+            button.removeEventListener("click", handleCardAction); // Remove previous listeners
+            button.addEventListener("click", handleCardAction);
+          });
+      }
+
+      function handleCardAction(e) {
+        const button = e.currentTarget;
+        const action = button.getAttribute("data-action");
+        const id = parseInt(button.getAttribute("data-id"));
+        const type = button
+          .closest(".data-preview-card")
+          .getAttribute("data-type");
+
+        if (action === "edit") {
+          handleEdit(id, type);
+        } else if (action === "delete") {
+          handleDelete(id);
+        } else if (action === "view") {
+          const item = savedItems.find((i) => i.id === id);
+          alert(`Viewing Details for: ${item.name} (${item.type})
+
+Location: ${item.location}
+Status: ${item.status}
+Rating: ${item.rating}
+Parent: ${item.parentName}`);
+        }
+      }
+
+      // 5. Search and Filter
+      searchInput.addEventListener("input", renderCards);
+      filterSelect.addEventListener("change", renderCards);
+
+      // 6. Delete All functionality
+      document.getElementById("deleteAll").addEventListener("click", () => {
+        if (
+          confirm(
+            "WARNING: Are you sure you want to delete ALL saved items? This action cannot be undone."
+          )
+        ) {
+          savedItems = [];
+          renderCards();
+          updateParentDropdowns();
+        }
+      });
+
+      // 7. Initialization
+      document.addEventListener("DOMContentLoaded", function () {
+        updateParentDropdowns();
+        renderCards(); // Initial rendering of the sample data
+      });
     </script>
-</body>
+  </body>
 </html>
